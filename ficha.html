@@ -312,14 +312,14 @@ table.equip input{border:none; background:transparent; font-family:'IBM Plex Mon
     <div class="field" id="c06">
       <div class="field-title"><span class="field-num">06</span> Poder Manifesto</div>
       <div class="lline" style="margin-bottom:14px;">
-        <label>Escolher Poder (das 5 categorias)</label>
+        <label>Escolher Poder (5 opções pré-criadas)</label>
         <select id="powerSelect">
           <option value="">— nenhum / criar o próprio —</option>
           <option value="coracao">"O Coração Delator" — Corpo (Edgar Allan Poe)</option>
           <option value="dalloway">"Mrs. Dalloway" — Verdade (Virginia Woolf)</option>
           <option value="morro">"O Morro dos Ventos Uivantes" — Vínculo (Emily Brontë)</option>
           <option value="metamorfose">"A Metamorfose" — Ausência (Franz Kafka)</option>
-          <option value="montecristo">"O Conde de Monte Cristo" — Consequência (Alexandre Dumas)</option>
+          <option value="macbeth">"Macbeth" — Consequência (William Shakespeare)</option>
         </select>
         <div class="attr-sum" id="powerMetaLabel" style="margin-top:4px;"></div>
       </div>
@@ -474,11 +474,11 @@ const POWER_DATA = {
     meta: 'Ausência · Custo: 1 uso · Ação Bônus · Pessoal · 1 rodada',
     effect: 'Qualquer ataque contra você tem desvantagem por 1 rodada, e você pode se mover através de inimigos livremente.'
   },
-  montecristo: {
-    name: '"O Conde de Monte Cristo"',
-    author: 'Alexandre Dumas',
-    meta: 'Consequência · Custo: 1 uso · Reação · 9m · Instantâneo',
-    effect: 'Force a rerrolagem de qualquer teste ou ataque à vista — seu ou de um inimigo — usando o novo resultado, mesmo que seja pior.'
+  macbeth: {
+    name: '"Macbeth"',
+    author: 'William Shakespeare',
+    meta: 'Consequência · Custo: 1 uso · Ação Bônus · 9m · Até o final do seu próximo turno',
+    effect: 'Presságio de Sangue: escolha uma criatura visível a até 9m e estabeleça um presságio sobre ela. Se, até o final do seu próximo turno, essa criatura realizar uma ação ofensiva e acertar um ataque, ela deve realizar um teste de Constituição contra sua CD. Em caso de falha, sofre -2 na próxima rolagem de ataque ou teste de atributo que realizar. O presságio afeta uma criatura por vez.'
   }
 };
 function applyPower(value){
