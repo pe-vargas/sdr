@@ -2,1758 +2,372 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terminal 01</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal LV-01 — Le Voleur</title>
 <style>
-:root {
-    --green: #80ff91;
-    --dark-green: #173d25;
-    --black: #080d09;
-    --gray: #aaa99d;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #181a18;
-    color: var(--green);
-    font-family: "Courier New", monospace;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.computer {
-    width: 100%;
-    max-width: 1050px;
-    background: #b6b4a6;
-    border: 4px solid #d0cec0;
-    border-right-color: #68695f;
-    border-bottom-color: #68695f;
-    padding: 18px;
-    box-shadow: 0 20px 70px #0009;
-}
-
-.brand {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #292b26;
-    font-weight: bold;
-    padding: 0 4px 14px;
-    letter-spacing: 2px;
-}
-
-.brand small {
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.monitor {
-    background: #050905;
-    border: 12px solid #34362f;
-    border-radius: 8px;
-    padding: 20px;
-    min-height: 570px;
-    box-shadow: inset 0 0 20px #000;
-    position: relative;
-    overflow: hidden;
-}
-
-.monitor::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-        transparent 0px,
-        transparent 3px,
-        #80ff9108 4px
-    );
-}
-
-.screen {
-    position: relative;
-    z-index: 1;
-    text-shadow: 0 0 5px #80ff9180;
-}
-
-.topbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    border-bottom: 1px solid var(--dark-green);
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-    font-size: 12px;
-}
-
-h1 {
-    font-size: clamp(19px, 3vw, 28px);
-    margin: 20px 0 8px;
-    letter-spacing: 3px;
-}
-
-.subtitle {
-    color: #72b87d;
-    font-size: 12px;
-    margin-bottom: 25px;
-}
-
-.layout {
-    display: grid;
-    grid-template-columns: 245px minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
-}
-
-.panel {
-    border: 1px solid #31553a;
-    padding: 12px;
-    min-width: 0;
-}
-
-/* Explorador de arquivos organizado por pastas */
-.file-panel {
-    padding: 10px;
-    align-self: start;
-}
-
-.file-panel .panel-title {
-    margin-bottom: 8px;
-}
-
-.file-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    max-height: 420px;
-    overflow-y: auto;
-    padding-right: 3px;
-}
-
-.file-group {
-    border: 1px solid #24452d;
-    background: #071008;
-}
-
-.folder-toggle {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 7px;
-    border: 0;
-    background: #102416;
-    color: #b5ffbd;
-    font: inherit;
-    font-size: 11px;
-    text-align: left;
-    cursor: pointer;
-}
-
-.folder-toggle:hover {
-    background: #183d23;
-}
-
-.folder-arrow {
-    width: 10px;
-    color: var(--green);
-}
-
-.folder-count {
-    margin-left: auto;
-    color: #6fa77a;
-    font-size: 10px;
-}
-
-.folder-files {
-    padding: 3px;
-}
-
-.folder-files.collapsed {
-    display: none;
-}
-
-.file {
-    display: block;
-    width: 100%;
-    border: none;
-    border-left: 2px solid transparent;
-    background: transparent;
-    color: var(--green);
-    text-align: left;
-    padding: 7px 5px 7px 12px;
-    font: inherit;
-    font-size: 11px;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-}
-
-.file:hover, .file.active {
-    background: #183d23;
-    color: white;
-    border-left-color: var(--green);
-}
-
-.file::before {
-    content: "";
-}
-
-.panel-title {
-    color: #b5ffbd;
-    border-bottom: 1px solid #31553a;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    font-size: 12px;
-}
-
-.document {
-    min-height: 300px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    line-height: 1.7;
-    font-size: 13px;
-}
-
-.document h2 {
-    font-size: 17px;
-    color: white;
-}
-
-.document .muted {
-    color: #6fa77a;
-}
-
-.command-area {
-    margin-top: 18px;
-    border-top: 1px solid #31553a;
-    padding-top: 12px;
-}
-
-.command-line {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.prompt {
-    white-space: nowrap;
-}
-
-input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font: inherit;
-    font-size: 13px;
-    caret-color: var(--green);
-}
-
-.hint {
-    font-size: 11px;
-    color: #6fa77a;
-    margin-top: 10px;
-}
-
-.statusbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    border-top: 1px solid #31553a;
-    padding-top: 10px;
-    margin-top: 18px;
-    font-size: 10px;
-    color: #6fa77a;
-}
-
-.hardware {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    color: #33352e;
-    padding: 12px 3px 0;
-    font-size: 10px;
-    flex-wrap: wrap;
-}
-
-.power {
-    width: 7px;
-    height: 7px;
-    display: inline-block;
-    border-radius: 50%;
-    background: #49a94b;
-    box-shadow: 0 0 5px #49a94b;
-    margin-right: 5px;
-}
-
-#boot {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    background: #030603;
-    padding: 25px;
-    white-space: pre-wrap;
-    line-height: 1.8;
-    font-size: 13px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-@media (max-width: 650px) {
-    body {
-        padding: 5px;
-    }
-
-    .computer {
-        padding: 8px;
-    }
-
-    .monitor {
-        padding: 12px;
-        border-width: 6px;
-    }
-
-    .layout {
-        grid-template-columns: 1fr;
-    }
-
-    .file-list {
-        display: grid;
-        grid-template-columns: 1fr;
-        max-height: 280px;
-    }
-
-    .layout {
-        grid-template-columns: 1fr;
-    }
-
-    .document {
-        min-height: 220px;
-    }
-}
-
-/* Central de operações */
-.quick-nav{display:flex;flex-wrap:wrap;gap:7px;margin:-8px 0 18px}
-.quick-nav button,.action-btn,.small-select{font:inherit;font-size:11px;color:var(--green);background:#0b170d;border:1px solid #31553a;padding:8px 10px;cursor:pointer}
-.quick-nav button:hover,.action-btn:hover{background:#183d23;color:#fff}
-.quick-nav button.active{background:#21472a;border-color:var(--green);color:#fff}
-.view-heading{font-size:15px;color:#fff;border-bottom:1px solid #31553a;padding-bottom:8px;margin:0 0 12px}
-.data-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 15px}
-.data-table th,.data-table td{border:1px solid #24452d;padding:8px;text-align:left;vertical-align:top}
-.data-table th{color:#b5ffbd;background:#102416}
-.data-table td{color:var(--green)}
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
-.data-card{border:1px solid #31553a;background:#081109;padding:12px;min-width:0}
-.data-card h3{font-size:13px;color:#fff;margin:0 0 8px}
-.data-card p{font-size:12px;line-height:1.6;margin:5px 0}
-.data-card .muted{color:#79a982}
-.action-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.action-btn:disabled{opacity:.35;cursor:not-allowed}
-.notice{border-left:3px solid #80ff91;padding:8px 10px;background:#0c1b0f;font-size:12px;line-height:1.6;margin:10px 0}
-.badge{display:inline-block;border:1px solid #31553a;padding:2px 5px;font-size:10px;margin:2px 0}
-.input-dark{font:inherit;font-size:12px;color:var(--green);background:#050905;border:1px solid #31553a;padding:7px;max-width:100%}
-.message{border-bottom:1px dashed #31553a;padding:10px 0;font-size:12px;line-height:1.6}
-.message strong{color:#fff}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.file-list{max-height:220px}.monitor{padding:12px}.data-table{font-size:11px}.data-table th,.data-table td{padding:5px}}
+:root{--green:#9bffa2;--dim:#70b978;--deep:#102817;--black:#050805;--case:#b9b6a8;--ink:#292b26}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#181a18;color:var(--green);font-family:"Courier New",monospace;display:flex;align-items:center;justify-content:center;padding:16px}
+.computer{width:min(1100px,100%);background:var(--case);border:4px solid #d1cfc2;border-right-color:#67685f;border-bottom-color:#67685f;padding:15px;box-shadow:0 18px 55px #0009}
+.brand,.hardware{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--ink);font-size:11px;font-weight:bold;letter-spacing:1px}
+.brand{padding:0 4px 12px}.brand small{font-size:10px}
+.monitor{background:var(--black);border:12px solid #35372f;border-radius:9px;padding:18px;min-height:600px;position:relative;overflow:hidden;box-shadow:inset 0 0 24px #000}
+.monitor:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#9bffa208 4px)}
+#boot{position:absolute;inset:0;z-index:5;background:#030603;padding:24px;white-space:pre-wrap;line-height:1.8;font-size:13px}
+.hidden{display:none!important}
+.screen{position:relative;z-index:1;text-shadow:0 0 5px #9bffa255}
+.topbar,.statusbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:11px}
+.topbar{border-bottom:1px solid #31553a;padding-bottom:9px}
+h1{font-size:26px;letter-spacing:3px;margin:17px 0 4px}
+.subtitle{font-size:11px;color:var(--dim);margin-bottom:16px}
+.menu{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.menu button,.file,.command button{font:inherit;color:var(--green);background:#0a160d;border:1px solid #31553a;padding:8px 10px;cursor:pointer}
+.menu button:hover,.menu button.active,.file:hover,.file.active{background:#1a4325;color:#fff}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:12px}
+.panel{border:1px solid #31553a;padding:11px;min-width:0}
+.panel-title{font-size:11px;color:#c0ffc5;border-bottom:1px solid #31553a;padding-bottom:7px;margin-bottom:9px}
+.file-list{display:flex;flex-direction:column;gap:3px}
+.file{width:100%;text-align:left;border:0;padding:7px 5px;font-size:12px}
+.file:before{content:"> "}
+.document{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;min-height:330px}
+.command-area{margin-top:12px;border-top:1px solid #31553a;padding-top:10px}
+.command-line{display:flex;align-items:center;gap:8px}
+.prompt{white-space:nowrap}
+input{background:transparent;border:0;outline:0;color:#fff;font:inherit;width:100%;font-size:13px}
+.hint{font-size:10px;color:var(--dim);margin-top:8px}
+.statusbar{border-top:1px solid #31553a;margin-top:13px;padding-top:9px;font-size:10px}
+.hardware{padding:11px 3px 0;font-size:10px}
+.note{color:#53564e;font-size:9px;text-align:center;margin-top:8px}
+@media(max-width:650px){body{padding:4px}.computer{padding:7px}.monitor{padding:10px;border-width:6px}.layout{grid-template-columns:1fr}.file-list{display:grid;grid-template-columns:1fr 1fr}.document{min-height:230px}.menu button{flex:1 1 40%;font-size:10px}}
 </style>
 </head>
-
 <body>
-
 <div class="computer">
-    <div class="brand">
-        <span>LV / COMPUTADORES</span>
-        <small>MODELO DOMÉSTICO — 1990</small>
-    </div>
-
-    <div class="monitor">
-        <div id="boot">LE VOLEUR COMPUTING SYSTEM
+  <div class="brand"><span>LV / COMPUTADORES</span><small>TERMINAL LOCAL — INSTALAÇÃO DE 1990</small></div>
+  <div class="monitor">
+    <div id="boot">LE VOLEUR COMPUTING SYSTEM
 BIOS VERSION 1.04
 --------------------------------
-MEMORY TEST: 640 KB OK
-FLOPPY DRIVE: READY
+386SX PROCESSOR
+CONVENTIONAL MEMORY: 640 KB
 HARD DISK: 10 MB
+FLOPPY DRIVE: 5¼" READY
+MODEM: NOT INSTALLED
 NETWORK: NOT INSTALLED
 
-LOADING SYSTEM...
+STARTING LV-DOS 1.4...
+CHECKING LOCAL FILES...
+SYSTEM READY.</div>
+    <div class="screen" id="mainScreen">
+      <div class="topbar"><span>LV-DOS 1.4</span><span>TERMINAL: LV-01</span><span id="clock">SYSTEM CLOCK</span></div>
+      <h1>LE VOLEUR</h1>
+      <div class="subtitle">LOCAL INFORMATION SYSTEM / INTERNAL USE ONLY</div>
+      <div class="menu" id="menu">
+        <button data-category="OPERACOES" class="active">OPERATIONS</button>
+        <button data-category="ESTOQUE">INVENTORY</button>
+        <button data-category="INDICE">DATABASE</button>
+        <button data-category="MEMORANDOS">MESSAGES</button>
+        <button data-category="ARQUIVOS">FILE VIEWER</button>
+      </div>
+      <div class="layout">
+        <aside class="panel">
+          <div class="panel-title" id="listTitle">DISK C:\FILES\OPERACOES</div>
+          <div class="file-list" id="fileList"></div>
+        </aside>
+        <section class="panel">
+          <div class="panel-title" id="docTitle">SYSTEM READY</div>
+          <div class="document" id="document">SISTEMA INICIADO.
 
-</div>
+Este terminal contém cópias locais dos registros
+mantidos pela Le Voleur.
 
-        <div class="screen" id="mainScreen">
-            <div class="topbar">
-                <span><span class="power"></span>LV-DOS 1.4</span>
-                <span>TERMINAL: LV-01</span>
-                <span id="clock">00:00:00</span>
-            </div>
+Os dados são inseridos manualmente e podem estar
+incompletos, atrasados ou incorretos.
 
-            <h1>LE VOLEUR</h1>
-            <div class="subtitle">
-                LOCAL INFORMATION SYSTEM // INTERNAL USE
-            </div>
+Não existe ligação com a rede telefônica,
+com a rede externa ou com outros computadores.
 
-            <nav class="quick-nav" aria-label="Central de operações">
-                <button type="button" data-view="operations" onclick="showView('operations', this)">[ OPERATIONS ]</button>
-                <button type="button" data-view="inventory" onclick="showView('inventory', this)">[ INVENTORY ]</button>
-                <button type="button" data-view="database" onclick="showView('database', this)">[ DATABASE ]</button>
-                <button type="button" data-view="messages" onclick="showView('messages', this)">[ MESSAGES ]</button>
-                <button type="button" data-view="terminal" onclick="showView('terminal', this)">[ FILE VIEWER ]</button>
-            </nav>
-
-            <div class="layout">
-                <aside class="panel file-panel">
-                    <div class="panel-title">DRIVE C:\FILES</div>
-                    <div class="file-list" id="fileList"></div>
-                </aside>
-
-                <section class="panel">
-                    <div class="panel-title" id="docTitle">
-                        TERMINAL READY
-                    </div>
-
-                    <div class="document" id="document">SYSTEM STARTED.
-
-Este computador pertence à Le Voleur.
-
-Selecione um arquivo à esquerda para consultar
-os registros disponíveis.
-
-AVISO: informações incompletas podem estar
-desatualizadas ou ter sido alteradas.
-
-Digite HELP para consultar os comandos.</div>
-                </section>
-            </div>
-
-            <div class="command-area">
-                <div class="panel-title">COMMAND LINE</div>
-                <div class="command-line">
-                    <span class="prompt">C:\&gt;</span>
-                    <input id="command" autocomplete="off"
-                           spellcheck="false"
-                           placeholder="Type HELP and press Enter">
-                </div>
-                <div class="hint" id="hint">
-                    LOCAL SYSTEM // AWAITING COMMAND
-                </div>
-            </div>
-
-            <div class="statusbar">
-                <span>RAM: 640 KB</span>
-                <span>HD: 10 MB</span>
-                <span>NETWORK: UNAVAILABLE</span>
-                <span>USER: LE VOLEUR</span>
-            </div>
-        </div>
+Selecione uma seção ou digite HELP.</div>
+        </section>
+      </div>
+      <div class="command-area">
+        <div class="panel-title">COMMAND LINE</div>
+        <div class="command-line"><span class="prompt">C:\&gt;</span><input id="command" autocomplete="off" spellcheck="false" placeholder="Digite HELP e pressione Enter"></div>
+        <div class="hint" id="hint">LOCAL SYSTEM / AWAITING COMMAND</div>
+      </div>
+      <div class="statusbar"><span>RAM: 640 KB CONV.</span><span>HD: 10 MB</span><span>MODEM: NONE</span><span>USER: LE VOLEUR</span></div>
     </div>
-
-    <div class="hardware">
-        <span>LV-386 PERSONAL COMPUTER</span>
-        <span>640 KB RAM · 10 MB HDD · 5¼" FLOPPY</span>
-        <span>● POWER</span>
-    </div>
+  </div>
+  <div class="hardware"><span>LV-386 / 386SX COMPATIBLE</span><span>MONITOR CRT MONOCHROME · 5¼" FLOPPY</span><span>POWER ●</span></div>
 </div>
-
 <script>
 const files = {
-    "LEIA-ME.TXT": {
-        title: "LEIA-ME.TXT",
-        text: `SISTEMA DA LE VOLEUR
+ "OPR001.DAT":{cat:"OPERACOES",title:"OPR001.DAT — REMESSA DE MANTIMENTOS",text:`REGISTRO DE SERVIÇO 001
+======================
+
+ASSUNTO: REMESSA DE ALIMENTOS
+DESTINO: LE VOLEUR / ESCOLA
+SITUAÇÃO: NÃO RECEBIDA POR INTEIRO
+
+ITENS DECLARADOS:
+- farinha
+- arroz
+- feijão
+- enlatados
+- óleo de cozinha
+
+SAÍDA: CONFIRMADA PELO RESPONSÁVEL PELO DEPÓSITO
+CHEGADA: NÃO CONFIRMADA
+ÚLTIMO REGISTRO: GALPÃO DE DESCARGA DO SETOR LESTE
+
+OBSERVAÇÃO:
+O carregamento deveria ter sido entregue antes
+do fim da tarde de ontem. O responsável pelo
+transporte não retornou à escola.
+
+Não há rastreamento. A localização acima é
+a última informação anotada em papel.`},
+ "ORDEM01.TXT":{cat:"OPERACOES",title:"ORDEM01.TXT — INSTRUÇÕES",text:`ORDEM DE SERVIÇO / 001
+======================
+
+OBJETIVO:
+Descobrir o que aconteceu com a remessa de
+mantimentos destinada à escola.
+
+PRIORIDADES:
+1. Confirmar onde a carga foi retida.
+2. Identificar quem está guardando os alimentos.
+3. Tentar recuperar a remessa sem provocar
+   uma disputa desnecessária.
+
+AUTORIZAÇÃO:
+Negociação, troca ou acordo estão permitidos.
+Violência não é a primeira opção.
+
+AVISO:
+A carga é importante, mas não vale colocar
+toda a comunidade em risco por ela.
+
+Assinado: administração da Le Voleur.`},
+ "INVENTAR.DAT":{cat:"ESTOQUE",title:"INVENTAR.DAT — ESTOQUE LOCAL",text:`INVENTÁRIO DA ESCOLA
+====================
+
+ATUALIZAÇÃO: MANUAL / ÚLTIMA CONFERÊNCIA
+DATA EXATA NÃO REGISTRADA
+
+ALIMENTOS:
+- farinha: baixo
+- arroz: baixo
+- feijão: crítico
+- enlatados: poucas unidades
+- óleo: crítico
+
+MEDICAMENTOS:
+Consultar ENFERMARIA.
+
+MUNIÇÃO:
+Registro mantido separadamente pelo responsável
+pelo depósito de armas.
+
+AVISO:
+Este arquivo não é atualizado automaticamente.
+Confirme a quantidade real com os responsáveis.`},
+ "PESSOAS.DAT":{cat:"INDICE",title:"PESSOAS.DAT — FICHÁRIO",text:`ÍNDICE DE CONTATOS
+===================
+
+Os registros abaixo são incompletos.
+Consulte os cartões físicos para detalhes.
+
+TRANSPORTE:
+- condutores conhecidos
+- carregadores do setor leste
+
+COMÉRCIO:
+- pequenos armazéns
+- fornecedores de alimentos
+- vendedores independentes
+
+OBSERVAÇÃO:
+Alguns nomes foram retirados deste terminal.
+O fichário de papel permanece na sala dos fundos.`},
+ "LOCAIS.DAT":{cat:"INDICE",title:"LOCAIS.DAT — REFERÊNCIAS",text:`REFERÊNCIAS DE ASHGATE
+======================
+
+SETOR LESTE:
+Galpões de carga, oficinas e antigos depósitos.
+
+PÁTIO FERROVIÁRIO:
+Trilhos secundários e áreas de descarga.
+Movimentação irregular de mercadorias.
+
+ESCOLA:
+Base da Le Voleur. A localização não deve
+ser anotada em documentos levados para fora.
+
+NOTA:
+Mapa aproximado disponível em ASHGATE.MAP.
+Não há localização por satélite ou orientação
+eletrônica. Use marcos físicos e mapas impressos.`},
+ "MEM001.TXT":{cat:"MEMORANDOS",title:"MEM001.TXT — BILHETE ARQUIVADO",text:`MEMORANDO INTERNO
+=================
+
+Para: responsável pela distribuição
+De: cozinha da escola
+
+A quantidade recebida na última entrega não
+foi suficiente para a semana.
+
+Há crianças e moradores que dependem das
+refeições daqui. Precisamos saber se a remessa
+de hoje realmente saiu do depósito.
+
+Favor confirmar antes de reduzir as porções.
+
+[ARQUIVADO MANUALMENTE]`},
+ "MEM002.TXT":{cat:"MEMORANDOS",title:"MEM002.TXT — NOTA DE TRANSPORTE",text:`NOTA INTERNA
+============
+
+O motorista informou que houve uma parada
+não prevista no setor leste.
+
+Não deixou endereço completo. Mencionou um
+galpão próximo aos antigos ramais de carga.
+
+A anotação original está no livro de transporte.
+Este arquivo é apenas uma cópia resumida.
+
+[SEM CONFIRMAÇÃO]`},
+ "LEIAME.TXT":{cat:"ARQUIVOS",title:"LEIAME.TXT — LEIA-ME",text:`SISTEMA DA LE VOLEUR
 ====================
 
 Este terminal é propriedade da Le Voleur.
+É um computador local, instalado na escola.
 
-A escola abandonada é abrigo para dezenas de pessoas.
-Também funciona como ponto de encontro, armazenamento
-e distribuição; nem todo residente faz parte da gangue.
+Os arquivos são cópias de registros em papel,
+introduzidas manualmente por membros autorizados.
 
-Não confie cegamente em registros antigos.
-A cidade muda. As pessoas mentem.
+REGRAS:
+- Não retire disquetes sem autorização.
+- Não confie cegamente em registros antigos.
+- Informe erros ao responsável pelo terminal.
+- Faça cópias físicas dos documentos importantes.
 
-RECOMENDAÇÃO:
-Faça uma cópia dos documentos importantes
-em disquetes e mantenha-os protegidos.`
-    },
-
-    "ASHGATE.MAP": {
-        title: "ASHGATE.MAP — MAPA DA CIDADE",
-        text: `ASHGATE // MAPA ESQUEMÁTICO
+O computador não possui modem nem conexão
+com outros sistemas.`},
+ "ASHGATE.MAP":{cat:"ARQUIVOS",title:"ASHGATE.MAP — MAPA ESQUEMÁTICO",text:`ASHGATE / MAPA ESQUEMÁTICO
 ===========================
 
-                 [ NORTE ]
-                 IL PIACERE
-                     |
- [ OESTE ] ---- ESTAÇÃO ---- [ LESTE ]
- DER PROZESS    CENTRAL        BESY
-                     |
-                 LE VOLEUR
-                  [ SUL ]
+                 NORTE
+                IL PIACERE
+                    |
+OESTE -------- ESTAÇÃO -------- LESTE
+DER PROZESS     CENTRAL          BESY
+                    |
+                LE VOLEUR
+                   SUL
 
 IL PIACERE:
-Região rica, fortificada e controlada pela
-indústria ferroviária.
+Região rica, fortificada e ligada à indústria
+ferroviária.
 
 BESY:
-Distrito industrial a leste. Fábricas, oficinas
-e estruturas de produção.
+Distrito industrial a leste.
 
 DER PROZESS:
 Região ocidental, organizada em ruas e quadras.
-Informações sobre sua administração são escassas.
 
 LE VOLEUR:
-Região sul. Poucos recursos, estruturas
-abandonadas e presença constante de pessoas
-que não têm outro lugar para ir.
+Região sul, com poucos recursos e estruturas
+abandonadas.
 
 ESTAÇÃO CENTRAL:
 Parcialmente destruída após a Noite das Cinzas.
 
-NOTA:
-Este mapa é aproximado. Rotas seguras não
-são garantidas.`
-    },
-
-    "TRABALHOS.DAT": {
-        title: "TRABALHOS.DAT — ÍNDICE DE SERVIÇOS",
-        text: `LE VOLEUR — QUADRO DE TRABALHOS
-Arquivo: TRABALHOS.DAT
-Última atualização: 17/01/1990
-
-================================
-
-Este arquivo funciona como índice dos serviços
-registrados pela organização.
-
-TRABALHOS_REALIZADOS.DAT
-Lista de serviços concluídos e pagamentos recebidos.
-
-TRABALHOS_PENDENTES.DAT
-Lista de serviços disponíveis para avaliação.
-Os membros devem escolher um trabalho e confirmar
-as condições com o responsável antes de partir.
-
-================================
-
-NOTA INTERNA
-Os valores registrados correspondem ao pagamento
-total, não necessariamente ao lucro obtido.
-Alguns serviços foram anotados apenas para controle
-de pagamento e não possuem relatórios detalhados.`
-    },
-
-    "TRABALHOS_REALIZADOS.DAT": {
-        title: "TRABALHOS_REALIZADOS.DAT — CONCLUÍDOS",
-        text: `LE VOLEUR — TRABALHOS REALIZADOS
-Arquivo: TRABALHOS_REALIZADOS.DAT
-
-================================
-
-[001] — ENTREGA DE SUPRIMENTOS
-Status: CONCLUÍDO
-Recompensa: 180 ₵
-Entrega de alimentos e medicamentos a um pequeno
-grupo de moradores. Pagamento recebido integralmente.
-
-[002] — RECUPERAÇÃO DE MERCADORIA
-Status: CONCLUÍDO
-Recompensa: 120 ₵
-Recuperação de duas caixas de ferramentas desaparecidas
-durante o transporte. Mercadoria devolvida.
-
-[003] — REPAROS NA REDE ELÉTRICA
-Status: CONCLUÍDO
-Recompensa: 90 ₵
-Acompanhamento de um eletricista durante reparos na
-instalação elétrica de um estabelecimento.
-Nenhum incidente registrado.
-
-[004] — BUSCA POR DESAPARECIDO
-Status: CONCLUÍDO
-Recompensa: 75 ₵
-Localização de um homem que não retornou para casa após
-um turno de trabalho. Encontrado perto de um alojamento.
-
-[005] — PROTEÇÃO DE ESTOQUE
-Status: CONCLUÍDO
-Recompensa: 150 ₵
-Vigilância noturna de um depósito de materiais.
-Nenhuma tentativa de invasão registrada.
-
-[006] — COLETA DE MATERIAIS
-Status: CONCLUÍDO
-Recompensa: 60 ₵
-Coleta de madeira, peças metálicas e materiais
-reutilizáveis para um morador local. Pagamento realizado.
-
-================================
-
-OBSERVAÇÃO:
-Os registros não identificam todos os membros que
-participaram de cada serviço.`
-    },
-
-    "TRABALHOS_PENDENTES.DAT": {
-        title: "TRABALHOS_PENDENTES.DAT — DISPONÍVEIS",
-        text: `LE VOLEUR — TRABALHOS PENDENTES
-Arquivo: TRABALHOS_PENDENTES.DAT
-
-================================
-
-[007] — RECUPERAÇÃO DE EQUIPAMENTOS
-Status: DISPONÍVEL
-Recompensa: 200 ₵
-
-Um pequeno lote de ferramentas e equipamentos de
-manutenção foi deixado em um edifício desocupado.
-O contratante solicita que os materiais sejam
-recuperados e entregues em segurança.
-
-LOCALIZAÇÃO: A CONFIRMAR
-RISCOS: DESCONHECIDOS
-PAGAMENTO: APÓS A ENTREGA
-
-Observação: o contratante afirma que os materiais
-lhe pertencem, mas não apresentou comprovantes.
-
-================================
-
-[008] — COBRANÇA DE DÍVIDA
-Status: DISPONÍVEL
-Recompensa: 150 ₵
-
-Um comerciante local solicita ajuda para recuperar
-uma quantia emprestada a um antigo conhecido.
-O devedor continua circulando pela cidade, mas evita
-contato com o contratante.
-
-LOCALIZAÇÃO: A CONFIRMAR
-RISCOS: CONFLITO POTENCIAL
-PAGAMENTO: APÓS A RESOLUÇÃO
-
-Observação: o contratante prefere resolver a situação
-sem chamar a atenção de terceiros.
-
-================================
-
-INSTRUÇÕES
-Escolha um serviço e converse com o responsável
-pela distribuição dos trabalhos antes de partir.
-As informações disponíveis podem estar incompletas.`
-    },
-
-    "MEMBROS.DAT": {
-        title: "MEMBROS.DAT — QUADRO OPERACIONAL",
-        text: `LE VOLEUR — CADASTRO INTERNO
-Arquivo: MEMBROS.DAT
-Acesso: USO INTERNO
-Integrantes registrados: 6
-
-================================
-
-REGISTRO DE QUADRO
-Este diretório reúne nomes, funções e recursos humanos
-ligados à base da Le Voleur. Os apelidos são usados no
-cotidiano; nomes completos ficam restritos aos registros.
-
-COMANDO
-VICTOR_VALE.DAT — liderança geral e decisões estratégicas
-
-QUADRO OPERACIONAL
-MARA_VUKOVIC.DAT — coordenação, contratos e relações externas
-TOMASZ_ZIELINSKI.DAT — segurança, arsenal e preparação de equipes
-ELENA_ROSSI.DAT — comércio, finanças e controle de recursos
-PAVEL_MOROZOV.DAT — reconhecimento, rotas e logística de campo
-IRINA_PETROV.DAT — enfermaria, reparos e continuidade da base
-
-OBSERVAÇÃO DE COMANDO
-A Le Voleur depende desses cinco postos para manter a escola
-funcionando. Nenhum setor opera isoladamente: uma missão pode
-ser suspensa por falta de suprimentos, risco às rotas ou demanda
-médica na comunidade.
-
-PROCEDIMENTO
-Consultar a ficha nominal antes de encaminhar solicitações.
-Os responsáveis pelos setores da base também constam nos
-registros de comércio e distribuição.
-
-AVISO: informações internas. Alguns dados podem estar
-incompletos ou desatualizados.`
-    },
-
-    "MARA_VUKOVIC.DAT": {
-        title: "MARA_VUKOVIC.DAT — FICHA INDIVIDUAL",
-        text: `LE VOLEUR — FICHA DE QUADRO
-Identificação: LV-001 / REGISTRO INTERNO
-Situação: ATIVA
-
-NOME: Mara Vuković
-APELIDO: Mara
-IDADE: 32 anos
-DATA DE NASCIMENTO: 04/02/1958
-ORIGEM: Distrito Sul, Ashgate
-
-POSTO: Chefe de coordenação de rua
-RESPONSABILIDADE: Contratos, contatos, prioridades e distribuição de trabalhos
-
-NA BASE:
-Mara é o ponto de ligação entre a escola e o resto de Ashgate.
-Recebe pedidos, verifica quem está por trás deles e separa rumor
-de informação útil antes que alguém arrisque a vida por dinheiro.
-Distribui trabalhos considerando experiência, equipamento e o
-risco de cada equipe; também evita que dois grupos disputem o
-mesmo serviço sem saber. Quando um contratante tenta esconder
-parte do acordo, Mara costuma perceber pelas contradições.
-
-IMPORTÂNCIA OPERACIONAL:
-Sem sua coordenação, a Le Voleur perde contratos, desperdiça
-recursos e expõe moradores a retaliações desnecessárias. Victor
-confia a ela a organização cotidiana das operações, mas ela não
-possui autoridade para substituir o comando geral.
-
-COMPETÊNCIAS: negociação, leitura de pessoas, avaliação de risco,
-organização de equipes e gestão de contatos.
-VÍNCULOS: TRABALHOS.DAT / TRABALHOS_PENDENTES.DAT
-NOTA DE QUADRO: conhece mais segredos de contratantes do que
-costuma admitir. Não confundir coordenação com comando geral.`
-    },
-
-    "TOMASZ_ZIELINSKI.DAT": {
-        title: "TOMASZ_ZIELINSKI.DAT — FICHA INDIVIDUAL",
-        text: `LE VOLEUR — FICHA DE QUADRO
-Identificação: LV-002 / REGISTRO INTERNO
-Situação: ATIVO
-
-NOME: Tomasz Zieliński
-APELIDO: Tomas
-IDADE: 27 anos
-DATA DE NASCIMENTO: 19/09/1963
-ORIGEM: Distrito Oeste, Ashgate
-
-POSTO: Chefe de segurança e armeiro
-RESPONSABILIDADE: Arsenal, munição, inspeção e proteção da base
-
-NA BASE:
-Tomas mantém o arsenal utilizável e rastreia o que entra e sai.
-Inspeciona armas, identifica defeitos, separa munição por tipo e
-recusa liberar equipamento que possa falhar nas mãos de alguém.
-Também organiza turnos de vigia e revisa com as equipes os pontos
-de entrada e saída antes de uma operação. É severo com descuido,
-mas não desperdiça munição para provar autoridade.
-
-IMPORTÂNCIA OPERACIONAL:
-A segurança da escola e a capacidade de resposta da Le Voleur
-passam por ele. Tomas pode recomendar que uma missão não saia
-quando o equipamento é insuficiente; ignorar seu parecer costuma
-transformar um problema pequeno em uma baixa evitável.
-
-COMPETÊNCIAS: manutenção de armas, disciplina de arsenal,
-vigilância, escolta e avaliação de equipamento.
-SETOR VINCULADO: ARMAS_MUNICAO.DAT
-NOTA DE QUADRO: lembra quem devolve material em condições e
-quem costuma devolver apenas desculpas.`
-    },
-
-    "ELENA_ROSSI.DAT": {
-        title: "ELENA_ROSSI.DAT — FICHA INDIVIDUAL",
-        text: `LE VOLEUR — FICHA DE QUADRO
-Identificação: LV-003 / REGISTRO INTERNO
-Situação: ATIVA
-
-NOME: Elena Rossi
-APELIDO: Lena
-IDADE: 24 anos
-DATA DE NASCIMENTO: 11/06/1966
-ORIGEM: Distrito Leste, Ashgate
-
-POSTO: Tesouraria, comércio e inventário
-RESPONSABILIDADE: Compras, vendas, pagamentos, estoque e registros
-
-NA BASE:
-Elena controla as entradas e saídas do inventário comum e mantém
-os balcões de troca funcionando. Avalia sucata, ferramentas,
-munição e equipamentos usados; compara preços e negocia com
-fornecedores sem revelar quanto a escola realmente possui.
-Registra dívidas e pagamentos, confere as compras dos setores e
-cobra justificativas quando um item desaparece sem baixa.
-
-IMPORTÂNCIA OPERACIONAL:
-É quem transforma recursos escassos em suprimentos utilizáveis.
-Sem seus registros, a Le Voleur não sabe quanto pode gastar, quais
-itens estão acabando ou se uma recompensa foi realmente recebida.
-Elena não decide sozinha as prioridades políticas, mas seus números
-podem provar que uma operação simplesmente não cabe no orçamento.
-
-COMPETÊNCIAS: contabilidade prática, avaliação de mercadorias,
-negociação, controle de estoque e identificação de desperdício.
-SETOR VINCULADO: MERCADORES.DAT / INVENTARIO.DAT
-NOTA DE QUADRO: não aceita “depois eu pago” sem garantia concreta.`
-    },
-
-    "PAVEL_MOROZOV.DAT": {
-        title: "PAVEL_MOROZOV.DAT — FICHA INDIVIDUAL",
-        text: `LE VOLEUR — FICHA DE QUADRO
-Identificação: LV-004 / REGISTRO INTERNO
-Situação: ATIVO
-
-NOME: Pavel Morozov
-APELIDO: Pasha
-IDADE: 21 anos
-DATA DE NASCIMENTO: 28/01/1969
-ORIGEM: Região ferroviária, Ashgate
-
-POSTO: Chefe de reconhecimento e logística de campo
-RESPONSABILIDADE: Rotas, observação, suprimentos e retirada
-
-NA BASE:
-Pavel percorre caminhos antes das equipes e registra passagens
-bloqueadas, patrulhas, ruídos incomuns e pontos de observação.
-Procura rotas alternativas para que uma saída não dependa de um
-único acesso. Antes das missões, separa lanternas, filtros, cordas
-e ferramentas conforme o trajeto; depois, recolhe relatos para
-corrigir os mapas. Sua memória visual é melhor do que sua paciência.
-
-IMPORTÂNCIA OPERACIONAL:
-Ele reduz a chance de a gangue entrar às cegas em território
-hostil e ajuda a manter os caminhos de abastecimento abertos.
-Pavel não comanda todas as equipes em campo, mas suas informações
-podem mudar a rota, o equipamento necessário ou a decisão de partir.
-
-COMPETÊNCIAS: orientação urbana, observação, deslocamento discreto,
-memória de rotas e preparação de cargas.
-SETOR VINCULADO: EQUIPAMENTO_MISSAO.DAT
-NOTA DE QUADRO: nunca trate uma rota marcada como segura como
-uma promessa; em Ashgate, o mapa envelhece depressa.`
-    },
-
-    "IRINA_PETROV.DAT": {
-        title: "IRINA_PETROV.DAT — FICHA INDIVIDUAL",
-        text: `LE VOLEUR — FICHA DE QUADRO
-Identificação: LV-005 / REGISTRO INTERNO
-Situação: ATIVA
-
-NOME: Irina Petrov
-APELIDO: Ira
-IDADE: 29 anos
-DATA DE NASCIMENTO: 07/12/1960
-ORIGEM: Distrito Sul, Ashgate
-
-POSTO: Chefe da enfermaria e manutenção essencial
-RESPONSABILIDADE: Primeiros socorros, triagem, medicamentos e reparos
-
-NA BASE:
-Irina administra a enfermaria, organiza bandagens e medicamentos
-e decide quais feridos precisam de atendimento imediato. Não faz
-milagres: registra o que falta, improvisa quando pode e deixa claro
-quando um ferimento exige recursos que a escola não possui. Além
-disso, coordena pequenos reparos em camas, portas, encanamentos e
-instalações essenciais, para que a base não pare por negligência.
-
-IMPORTÂNCIA OPERACIONAL:
-A sobrevivência dos integrantes e dos moradores depende de sua
-triagem e da conservação dos suprimentos médicos. Irina pode pedir
-que uma equipe retorne mais cedo quando a enfermaria estiver cheia
-ou quando a comunidade precisar de alguém capaz de prestar socorro.
-Sua prioridade é manter pessoas vivas, não proteger reputações.
-
-COMPETÊNCIAS: primeiros socorros, triagem, organização médica,
-reparos práticos e gestão de materiais limitados.
-SETOR VINCULADO: ENFERMARIA.DAT
-NOTA DE QUADRO: não confunda calma com indiferença; ela registra
-cada atendimento porque sabe que a memória falha sob pressão.`
-    },
-
-    "MERCADORES.DAT": {
-        title: "MERCADORES.DAT — SERVIÇOS DA BASE",
-        text: `LE VOLEUR — PONTOS DE TROCA DA BASE
-==================================
-
-Os balcões funcionam dentro da escola. Estoque curto,
-preço negociável em alguns casos e nada sai sem registro.
-
-ENFERMARIA.DAT
-Responsável: Irina Petrov (Ira)
-Curativos, primeiros socorros e medicamentos.
-
-ARMAS_MUNICAO.DAT
-Responsável: Tomasz Zieliński (Tomas)
-Armas usadas, munições e manutenção básica.
-
-EQUIPAMENTO_MISSAO.DAT
-Responsável: Pavel Morozov (Pasha)
-Lanternas, máscaras, filtros, ferramentas e material de campo.
-
-CONTROLE DE ESTOQUE
-Elena Rossi (Lena) registra as entradas, saídas e pagamentos.
-
-PAGAMENTO: valores em ₵. Confira preço e quantidade antes
- de retirar qualquer item.
-
-REGRA DA CASA: material perdido, danificado ou retirado
-sem registro vira problema de todo mundo.`
-    },
-
-    "ENFERMARIA.DAT": {
-        title: "ENFERMARIA.DAT — ATENDIMENTO E MEDICAMENTOS",
-        text: `POSTO DE ENFERMAGEM — ESCOLA
-Responsável: Irina Petrov (Ira)
-====================================
-
-SERVIÇOS
-Avaliação de ferimentos leves: 10 ₵
-Curativo e limpeza de ferimento: 15 ₵
-Tratamento de ferimento moderado: 35 ₵
-Estabilização de emergência: 50 ₵
-
-SUPRIMENTOS
-Kit de primeiros socorros: 25 ₵
-Bandagens: 5 ₵
-Antisséptico: 8 ₵
-Analgésicos comuns: 10 ₵
-Gaze e esparadrapo: 6 ₵
-
-REGRAS
-- O atendimento depende dos materiais disponíveis.
-- Ferimentos graves podem exigir mais de um item.
-- Medicamentos não substituem tratamento adequado.
-- Não retire suprimentos sem registrar a quantidade.
-
-ESTOQUE: LIMITADO
-Preços e disponibilidade sujeitos a alteração.`
-    },
-
-    "ARMAS_MUNICAO.DAT": {
-        title: "ARMAS_MUNICAO.DAT — BALCÃO DE ARMAMENTO",
-        text: `BALCÃO DE ARMAS E MUNIÇÕES
-Responsável: Tomasz Zieliński (Tomas)
-============================
-
-ARMAS USADAS
-Faca de serviço: 20 ₵
-Revólver usado: 120 ₵
-Pistola usada: 150 ₵
-Espingarda usada: 180 ₵
-
-MUNIÇÕES
-Munição de pistola (caixa pequena): 15 ₵
-Munição de revólver (caixa pequena): 15 ₵
-Cartuchos de espingarda (pacote pequeno): 20 ₵
-
-SERVIÇOS
-Limpeza e inspeção de arma: 10 ₵
-Reparo simples: a partir de 20 ₵
-
-CONDIÇÕES
-- Armas usadas podem apresentar desgaste.
-- Munição é vendida conforme disponibilidade.
-- O armeiro pode recusar equipamento sem condições
-  mínimas de segurança.
-- Toda retirada deve ser registrada no estoque.
-
-ESTOQUE: VARIÁVEL
-Confirme o calibre e a compatibilidade antes da compra.`
-    },
-
-    "EQUIPAMENTO_MISSAO.DAT": {
-        title: "EQUIPAMENTO_MISSAO.DAT — SUPRIMENTOS DE CAMPO",
-        text: `EQUIPAMENTO PARA MISSÕES
-Responsável: Pavel Morozov (Pasha)
-============================
-
-ILUMINAÇÃO E ORIENTAÇÃO
-Lanterna usada: 15 ₵
-Pilhas (conjunto): 5 ₵
-Mapa local impresso: 3 ₵
-Bússola simples: 12 ₵
-
-PROTEÇÃO E FERRAMENTAS
-Máscara de gás usada: 45 ₵
-Filtro de reposição: 18 ₵
-Luvas de trabalho: 8 ₵
-Ferramentas básicas: 20 ₵
-Corda (10 metros): 12 ₵
-
-SUPRIMENTOS
-Mochila de campo: 25 ₵
-Cantíl: 8 ₵
-Rações para um dia: 10 ₵
-Kit de reparo improvisado: 15 ₵
-
-NOTAS
-- Equipamentos usados podem estar danificados.
-- Máscaras e filtros devem ser inspecionados antes
-  de entrar em áreas contaminadas.
-- Itens emprestados devem ser devolvidos após a missão.
-- A base não garante reposição imediata.
-
-ESTOQUE: LIMITADO
-Preços em ₵. Consulte o responsável antes de partir.`
-    },
-
-    "VICTOR_VALE.DAT": {
-        title: "VICTOR_VALE.DAT — DOSSIÊ DE COMANDO",
-        text: `LE VOLEUR — DOSSIÊ DE COMANDO
-Arquivo: VICTOR_VALE.DAT
-Acesso: INTERNO / QUADRO OPERACIONAL
-Identificação: LV-CMD-001
-Situação: ATIVO
-
-========================================
-IDENTIFICAÇÃO
-
-NOME: Victor Vale
-IDADE: 38 anos
-FUNÇÃO: Líder da Le Voleur
-VÍNCULO: Escola / Distrito Sul, Ashgate
-POSTO: Comando geral
-
-========================================
-RESPONSABILIDADE
-
-Victor responde pelas decisões que afetam a gangue e a comunidade
-instalada na escola. Define prioridades, autoriza operações de maior
-risco, arbitra disputas entre setores e decide como responder a
-ameaças externas. Os responsáveis operacionais mantêm autonomia em
-suas áreas, mas conflitos que possam comprometer a base chegam até ele.
-
-Sua liderança não se limita a ordenar saídas. A escola abriga pessoas
-que não fazem parte da gangue — crianças, adolescentes, trabalhadores
-e idosos — e cada operação pode trazer consequências para todos.
-Victor precisa equilibrar segurança, recursos, reputação e a pressão
-de integrantes que esperam resultados imediatos.
-
-========================================
-MÉTODO DE COMANDO
-
-- Solicita informações antes de autorizar decisões importantes.
-- Espera que os responsáveis conheçam os limites de seus setores.
-- Trata a sobrevivência da base como prioridade estratégica.
-- Não considera uma missão bem-sucedida se o pagamento não cobre
-  os custos ou se a retaliação ameaça os moradores.
-- Mantém a decisão final sobre alianças, punições e operações críticas.
-
-Essas diretrizes descrevem o funcionamento esperado, não garantem
-que todas as decisões de Victor sejam populares ou consensuais.
-
-========================================
-RELAÇÃO COM O QUADRO
-
-MARA VUKOVIĆ — coordenação de rua, contratantes e distribuição.
-TOMASZ ZIELIŃSKI — segurança, arsenal e prontidão das equipes.
-ELENA ROSSI — finanças, comércio e disponibilidade de recursos.
-PAVEL MOROZOV — reconhecimento, rotas e logística de campo.
-IRINA PETROV — enfermaria, triagem e manutenção essencial.
-
-Victor depende das informações desses cinco responsáveis. Eles podem
-apresentar objeções e alertar sobre riscos; ocultar problemas de um
-setor costuma comprometer os demais. A palavra final, entretanto,
-permanece com o comando geral.
-
-========================================
-RELAÇÃO COM A COMUNIDADE
-
-A escola é abrigo, ponto de distribuição e território da Le Voleur.
-Moradores não são automaticamente integrantes da gangue, e viver na
-base não equivale a aceitar uma missão. Questões de comida, segurança,
-tratamento médico e disciplina podem chegar diretamente a Victor,
-especialmente quando colocam em risco a confiança na liderança.
-
-O comando precisa considerar não apenas o que a gangue consegue tomar,
-mas o que consegue sustentar depois. Cada recurso gasto em uma operação
-é um recurso que deixa de estar disponível para a escola.
-
-========================================
-AVALIAÇÃO INTERNA
-
-PONTOS FORTES: visão estratégica, autoridade reconhecida e capacidade
-de coordenar setores com interesses diferentes.
-PONTOS DE PRESSÃO: recursos limitados, dependência de informações
-confiáveis e responsabilidade por uma comunidade maior que o quadro
-armado da Le Voleur.
-RISCO ORGANIZACIONAL: concentração excessiva de decisões no comando.
-
-========================================
-PROTOCOLO DE CONTATO
-
-Pedidos comuns devem passar pelo responsável do setor correspondente.
-Acesso direto ao comando é reservado a ameaças urgentes, conflitos
-entre setores, negociações sensíveis ou situações que possam afetar
-a segurança geral da escola.
-
-NOTA: este arquivo reúne informações operacionais disponíveis à
-Le Voleur. Não substitui ordens diretas do comando.`
-    },
-
-    "RESIDENTES.DAT": {
-        title: "RESIDENTES.DAT — REGISTRO DA COMUNIDADE",
-        text: `LE VOLEUR // REGISTRO DE RESIDENTES
-Arquivo: RESIDENTES.DAT
-Última contagem: 27/01/1990
-
-========================================
-
-POPULAÇÃO REGISTRADA: 58 PESSOAS
-
-CRIANÇAS (6–12 ANOS): 14
-Frequentam as salas adaptadas e permanecem nas áreas
-comuns sob supervisão. Não participam de operações.
-
-ADOLESCENTES (13–17 ANOS): 12
-Ajudam em tarefas leves, entregas internas e oficinas.
-Alguns querem entrar para a Le Voleur; nenhum pedido
-é considerado obrigação ou garantia de recrutamento.
-
-ADULTOS (18–59 ANOS): 25
-Inclui cozinheiros, trabalhadores, cuidadores, técnicos,
-comerciantes, moradores sem ocupação fixa e integrantes
-operacionais da Le Voleur.
-
-IDOSOS (60+): 7
-Inclui antigos ferroviários, pessoas aposentadas e
-residentes que precisam de apoio cotidiano.
-
-========================================
-
-ROSTOS CONHECIDOS // NPCs RECORRENTES
-
-ANNA KOWALSKA — 61 anos
-ANTIGA PROFESSORA. Mantém aulas improvisadas para as
-crianças e adolescentes. Exige que a escola continue
-sendo um lugar de aprendizado, não apenas um quartel.
-
-MIKHAIL “MIKA” ORLOV — 47 anos
-COZINHEIRO E RESPONSÁVEL PELA COZINHA. Controla as
-refeições e reclama quando as operações consomem comida
-sem aviso. Sabe quem anda pulando refeições.
-
-ZOFIA NOWAK — 73 anos
-ANTIGA FERROVIÁRIA. Conhece histórias da estação antes
-da Noite das Cinzas. Às vezes confunde datas, mas lembra
-de detalhes que ninguém mais parece guardar.
-
-NIKITA “NIKI” SOKOLOV — 16 anos
-MENSAGEIRO APRENDIZ. Quer ser reconhecido pelos membros
-da gangue e tende a aceitar riscos maiores do que deveria.
-Ainda não é integrante oficial.
-
-ELIAS MORETTI — 39 anos
-ELETRICISTA E RESPONSÁVEL POR REPAROS. Mantém luzes,
-fiação e gerador improvisado funcionando. Não gosta de
-ser chamado para consertar equipamento danificado em missão.
-
-========================================
-
-NOTA:
-Os números são estimativas de residentes presentes.
-Pessoas podem chegar, partir ou permanecer sem cadastro.
-Este registro não representa uma lista completa de nomes.`
-    },
-
-    "DISTRIBUICAO.DAT": {
-        title: "DISTRIBUICAO.DAT — RAÇÕES E SUPRIMENTOS",
-        text: `LE VOLEUR // CONTROLE DE DISTRIBUIÇÃO
-Arquivo: DISTRIBUICAO.DAT
-
-========================================
-
-REGRA GERAL
-A distribuição é feita diariamente, conforme o estoque
-real e o número de pessoas presentes na escola.
-
-PRIORIDADES EM CASO DE ESCASSEZ
-1. Água potável para todos os residentes.
-2. Crianças, idosos, feridos e pessoas doentes.
-3. Refeições coletivas e alimentação dos trabalhadores.
-4. Suprimentos operacionais autorizados.
-
-ESTOQUE DE REFERÊNCIA — CONTAGEM MANUAL
-ALIMENTOS: 3 dias, se não houver novas chegadas.
-ÁGUA POTÁVEL: 2 dias, consumo controlado.
-GAZE / ATADURAS: baixo.
-ANTISSÉPTICO: crítico.
-COBERTORES: 11 unidades disponíveis.
-SABÃO: baixo.
-PILHAS: 8 unidades.
-
-========================================
-
-PROCEDIMENTO
-- Registrar retirada de caixas do depósito.
-- Não reservar alimentos sem comunicar a cozinha.
-- Medicamentos são entregues pela enfermaria.
-- Doações recebidas devem ser contadas por duas pessoas.
-- Divergências devem ser comunicadas a Elena Rossi.
-
-RESPONSÁVEIS
-ELENA ROSSI — estoque, compras e pagamentos.
-MIKHAIL ORLOV — cozinha e refeições.
-IRINA PETROV — materiais médicos.
-
-AVISO:
-Os valores acima são uma fotografia do estoque, não uma
-garantia de disponibilidade. Atualizar após cada entrega.`
-    },
-
-    "ESCOLA.DAT": {
-        title: "ESCOLA.DAT — MAPA INTERNO DA BASE",
-        text: `LE VOLEUR // INSTALAÇÕES DA ESCOLA
-Arquivo: ESCOLA.DAT
-
-========================================
-
-TÉRREO
-- Portão principal: entrada controlada.
-- Antiga secretaria: recepção e registro de chegadas.
-- Refeitório: refeições coletivas e reuniões comunitárias.
-- Cozinha: acesso restrito durante preparo de alimentos.
-- Enfermaria: atendimento e armazenamento médico.
-- Oficina: reparos elétricos e manutenção.
-
-PRIMEIRO ANDAR
-- Salas 01–03: dormitórios familiares.
-- Salas 04–05: dormitórios de adultos e idosos.
-- Sala 06: aulas improvisadas.
-- Sala 07: biblioteca e arquivos comunitários.
-- Sala 08: alojamento temporário para recém-chegados.
-
-SUBSOLO
-- Depósito de alimentos e materiais.
-- Arsenal trancado, acesso autorizado.
-- Sala técnica do gerador.
-- Corredor inundado: NÃO UTILIZAR.
-
-========================================
-
-CONVIVÊNCIA
-A escola é abrigo e residência, não apenas instalação
-operacional. Armas devem permanecer fora das salas de
-aula, da enfermaria e do refeitório, salvo emergência.
-
-HORÁRIOS DE REFERÊNCIA
-06:00 — cozinha começa o preparo.
-08:00 — aulas e tarefas comunitárias.
-12:00 — refeição principal.
-18:00 — distribuição de suprimentos e avisos.
-22:00 — redução de ruído nos dormitórios.
-
-SEGURANÇA
-Não bloquear saídas de emergência.
-Não armazenar combustível perto da cozinha.
-Relatar portas, janelas ou instalações danificadas.
-
-AVISO:
-A planta é incompleta. Algumas salas continuam instáveis.`
-    },
-
-    "OCORRENCIAS.DAT": {
-        title: "OCORRENCIAS.DAT — REGISTRO COMUNITÁRIO",
-        text: `LE VOLEUR // OCORRÊNCIAS INTERNAS
-Arquivo: OCORRENCIAS.DAT
-Acesso: USO INTERNO
-
-========================================
-
-[001] — RAÇÃO EM FALTA
-Data: 21/01/1990
-Duas caixas de alimentos foram contabilizadas a menos.
-Não há confirmação de furto. A cozinha pede conferência
-dupla em todas as entregas.
-
-[002] — DISCUSSÃO NO REFEITÓRIO
-Data: 23/01/1990
-Moradores questionaram a prioridade dada a membros que
-retornaram de uma operação. A discussão terminou sem
-agressões, mas a insatisfação continua.
-
-[003] — ADOLESCENTE FORA DO HORÁRIO
-Data: 24/01/1990
-Nikita Sokolov foi encontrado perto do portão após o
-recolher. Afirma que estava esperando um conhecido.
-A versão ainda não foi confirmada.
-
-[004] — FALHA ELÉTRICA
-Data: 25/01/1990
-Luzes do corredor leste apagaram por onze minutos.
-Elias Moretti suspeita de fiação danificada, não de ação
-intencional. Reparo pendente.
-
-[005] — DESCONHECIDO À PORTA
-Data: 26/01/1990
-Uma pessoa deixou um saco de roupas na entrada e saiu
-antes de ser identificada. As peças foram higienizadas
-e colocadas à disposição dos residentes.
-
-[006] — MEDICAMENTO DESAPARECIDO
-Data: 27/01/1990
-Uma embalagem de antisséptico não foi localizada no
-armário da enfermaria. Inventário em revisão.
-
-========================================
-
-NOTA:
-Relatos não equivalem a fatos confirmados. Evite acusações
-sem evidências e registre atualizações quando disponíveis.`
-    },
-
-    "INVENTARIO.DAT": {
-        title: "INVENTARIO.DAT — ESTOQUE",
-        text: `INVENTÁRIO LOCAL
-================
-
-O estoque deve ser atualizado manualmente.
-
-ARMAS:
-Registro incompleto.
-
-MUNIÇÃO:
-Registro incompleto.
-
-MEDICAMENTOS:
-Prioridade para feridos graves.
-
-ALIMENTOS:
-Distribuição controlada.
-
-EQUIPAMENTOS:
-Consultar os responsáveis pelo depósito.
-
-AVISO:
-A disponibilidade real dos itens deve ser
-confirmada com os mercadores da escola.`
-    },
-
-    "RELATORIOS.DIR": {
-        title: "RELATORIOS.DIR — OCORRÊNCIAS",
-        text: `REGISTROS DE OCORRÊNCIAS
-========================
-
-[ARQUIVO 001]
-A estação central permanece como um ponto
-de risco. Há relatos contraditórios sobre
-movimentações em seus arredores.
-
-[ARQUIVO 002]
-Pessoas desaparecidas nas regiões industriais.
-As circunstâncias não foram confirmadas.
-
-[ARQUIVO 003]
-A circulação de informações falsas aumentou.
-Verifique relatos antes de agir.
-
---------------------------------
-Alguns registros podem ter sido perdidos,
-danificados ou deliberadamente removidos.`
-    },
-
-    "SISTEMA.TXT": {
-        title: "SISTEMA.TXT — CONFIGURAÇÕES",
-        text: `LE VOLEUR DOS — VERSÃO 1.4
-===========================
-
-COMPUTADOR:
-Modelo doméstico antigo.
-
-MEMÓRIA:
-640 KB RAM.
-
-ARMAZENAMENTO:
-Disco rígido de 10 MB.
-
-UNIDADE DE DISQUETE:
-5¼ polegadas.
-
-CONEXÃO:
-Nenhuma conexão externa disponível.
-
-SEGURANÇA:
-Acesso local. Não há autenticação avançada.
-
-NOTA TÉCNICA:
-Este terminal contém apenas cópias locais
-dos documentos disponíveis à Le Voleur.`
-    }
+Mapa aproximado. Rotas seguras não são garantidas.`},
+ "SISTEMA.TXT":{cat:"ARQUIVOS",title:"SISTEMA.TXT — CONFIGURAÇÃO",text:`LV-DOS 1.4
+==========
+
+PROCESSADOR: 386SX COMPATÍVEL
+MEMÓRIA CONVENCIONAL: 640 KB
+DISCO RÍGIDO: 10 MB
+UNIDADE DE DISQUETE: 5¼"
+MODEM: NÃO INSTALADO
+REDE: NÃO INSTALADA
+
+O terminal mantém arquivos locais.
+Não envia nem recebe mensagens à distância.
+A seção MESSAGES reúne memorandos arquivados,
+não correspondência eletrônica.
+
+Os registros são inseridos manualmente.`}
 };
-
-const fileList = document.getElementById("fileList");
-const documentView = document.getElementById("document");
-const docTitle = document.getElementById("docTitle");
-const commandInput = document.getElementById("command");
-const hint = document.getElementById("hint");
-
-const fileGroups = [
-    {
-        name: "DOCUMENTOS GERAIS",
-        icon: "▣",
-        files: ["LEIA-ME.TXT", "ASHGATE.MAP", "INVENTARIO.DAT", "RELATORIOS.DIR"]
-    },
-    {
-        name: "OPERAÇÕES",
-        icon: "▣",
-        files: ["TRABALHOS.DAT", "TRABALHOS_PENDENTES.DAT", "TRABALHOS_REALIZADOS.DAT"]
-    },
-    {
-        name: "INTEGRANTES",
-        icon: "▣",
-        files: ["VICTOR_VALE.DAT", "MEMBROS.DAT", "MARA_VUKOVIC.DAT", "TOMASZ_ZIELINSKI.DAT", "ELENA_ROSSI.DAT", "PAVEL_MOROZOV.DAT", "IRINA_PETROV.DAT"]
-    },
-    {
-        name: "COMÉRCIO DA BASE",
-        icon: "▣",
-        files: ["MERCADORES.DAT", "ENFERMARIA.DAT", "ARMAS_MUNICAO.DAT", "EQUIPAMENTO_MISSAO.DAT"]
-    },
-    {
-        name: "COMUNIDADE DA ESCOLA",
-        icon: "▣",
-        files: ["RESIDENTES.DAT", "DISTRIBUICAO.DAT", "ESCOLA.DAT", "OCORRENCIAS.DAT"]
-    },
-    {
-        name: "SISTEMA",
-        icon: "▣",
-        files: ["SISTEMA.TXT"]
-    }
-];
-
-function renderFiles() {
-    fileList.innerHTML = "";
-
-    fileGroups.forEach((group, index) => {
-        const wrapper = document.createElement("section");
-        wrapper.className = "file-group";
-
-        const toggle = document.createElement("button");
-        toggle.className = "folder-toggle";
-        toggle.type = "button";
-        toggle.setAttribute("aria-expanded", index < 2 ? "true" : "false");
-
-        const arrow = document.createElement("span");
-        arrow.className = "folder-arrow";
-        arrow.textContent = index < 2 ? "▾" : "▸";
-
-        const label = document.createElement("span");
-        label.textContent = group.name;
-
-        const count = document.createElement("span");
-        count.className = "folder-count";
-        count.textContent = String(group.files.length).padStart(2, "0");
-
-        toggle.append(arrow, label, count);
-
-        const contents = document.createElement("div");
-        contents.className = "folder-files" + (index < 2 ? "" : " collapsed");
-
-        group.files.forEach(name => {
-            if (!files[name]) return;
-            const button = document.createElement("button");
-            button.className = "file";
-            button.type = "button";
-            button.textContent = name;
-            button.dataset.file = name;
-            button.title = "Abrir " + name;
-            button.onclick = () => openFile(name);
-            contents.appendChild(button);
-        });
-
-        toggle.onclick = () => {
-            const isCollapsed = contents.classList.toggle("collapsed");
-            toggle.setAttribute("aria-expanded", String(!isCollapsed));
-            arrow.textContent = isCollapsed ? "▸" : "▾";
-        };
-
-        wrapper.append(toggle, contents);
-        fileList.appendChild(wrapper);
-    });
+const categories=["OPERACOES","ESTOQUE","INDICE","MEMORANDOS","ARQUIVOS"];
+let currentCategory="OPERACOES";
+const fileList=document.getElementById("fileList");
+const documentView=document.getElementById("document");
+const docTitle=document.getElementById("docTitle");
+const hint=document.getElementById("hint");
+function show(text,title="SAÍDA DO SISTEMA"){docTitle.textContent=title;documentView.textContent=text;document.querySelectorAll(".file").forEach(b=>b.classList.remove("active"));}
+function openFile(name){
+ const f=files[name.toUpperCase()];
+ if(!f){show("ERRO: ARQUIVO NÃO ENCONTRADO.\nDigite DIR para listar os arquivos.");return;}
+ currentCategory=f.cat;
+ document.querySelectorAll("#menu button").forEach(b=>b.classList.toggle("active",b.dataset.category===currentCategory));
+ renderFiles();
+ docTitle.textContent=f.title;documentView.textContent=f.text;hint.textContent="ARQUIVO LOCAL ABERTO: "+name.toUpperCase();
+ document.querySelectorAll(".file").forEach(b=>b.classList.toggle("active",b.textContent===name.toUpperCase()));
 }
-
-function openFile(name) {
-    const key = name.toUpperCase();
-    const file = files[key];
-
-    if (!file) {
-        writeOutput(
-            "ERRO: ARQUIVO NÃO ENCONTRADO.\n\n" +
-            "Digite DIR para listar os arquivos disponíveis."
-        );
-        return;
-    }
-
-    docTitle.textContent = file.title;
-    documentView.textContent = file.text;
-    hint.textContent = "ARQUIVO ABERTO: " + key;
-
-    const selectedButton = [...document.querySelectorAll(".file")]
-        .find(button => button.dataset.file === key);
-    if (selectedButton) {
-        const folderContents = selectedButton.closest(".folder-files");
-        const folderToggle = folderContents?.previousElementSibling;
-        if (folderContents?.classList.contains("collapsed")) {
-            folderContents.classList.remove("collapsed");
-            folderToggle?.setAttribute("aria-expanded", "true");
-            const arrow = folderToggle?.querySelector(".folder-arrow");
-            if (arrow) arrow.textContent = "▾";
-        }
-    }
-
-    document.querySelectorAll(".file").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.textContent === key
-        );
-    });
+function renderFiles(){
+ fileList.innerHTML="";
+ document.getElementById("listTitle").textContent="DISK C:\\FILES\\"+currentCategory;
+ Object.keys(files).filter(n=>files[n].cat===currentCategory).forEach(n=>{
+  const b=document.createElement("button");b.className="file";b.textContent=n;b.onclick=()=>openFile(n);fileList.appendChild(b);
+ });
 }
-
-function writeOutput(text) {
-    docTitle.textContent = "SAÍDA DO SISTEMA";
-    documentView.textContent = text;
-    document.querySelectorAll(".file").forEach(button => {
-        button.classList.remove("active");
-    });
-}
-
-function runCommand(raw) {
-    const parts = raw.trim().split(/\s+/);
-    const cmd = (parts[0] || "").toUpperCase();
-    const arg = parts.slice(1).join(" ").toUpperCase();
-
-    if (!cmd) return;
-
-    hint.textContent = "COMANDO: " + raw;
-
-    switch (cmd) {
-        case "HELP":
-            writeOutput(`COMANDOS DISPONÍVEIS
+function setCategory(cat){currentCategory=cat;document.querySelectorAll("#menu button").forEach(b=>b.classList.toggle("active",b.dataset.category===cat));renderFiles();show("ARQUIVOS LOCAIS DISPONÍVEIS.\n\nSelecione um arquivo para consultar.\n\nLembre-se: os dados são cópias locais e podem\nestar desatualizados.","C:\\FILES\\"+cat);}
+document.querySelectorAll("#menu button").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.category)));
+function runCommand(raw){
+ const p=raw.trim().split(/\s+/),cmd=(p[0]||"").toUpperCase(),arg=p.slice(1).join(" ").toUpperCase();
+ if(!cmd)return;
+ hint.textContent="COMANDO: "+raw;
+ switch(cmd){
+ case "HELP":show(`COMANDOS DISPONÍVEIS
 ====================
 
-HELP          List of commands
-DIR           List of files
-OPEN nome     Opens a file
-STATUS        Shows the system status
-CLEAR         Clears the output area
+HELP             Mostra esta lista
+DIR              Lista arquivos da seção atual
+DIR ALL          Lista todos os arquivos locais
+CD nome          Abre uma seção
+TYPE nome        Exibe um arquivo
+STATUS           Mostra o estado do terminal
+CLS              Limpa a área de saída
 
-EXAMPLES:
-OPEN READ-ME.TXT
-OPEN ASHGATE.MAP
-OPEN INVENTORY.DAT`);
-            break;
+SEÇÕES:
+OPERACOES / ESTOQUE / INDICE / MEMORANDOS / ARQUIVOS
 
-        case "DIR":
-            writeOutput(
-                "DIRECTORY C:\\FILES\n" +
-                "=====================\n\n" +
-                Object.keys(files).map(name => {
-                    return name.padEnd(22, " ") + "FILE";
-                }).join("\n") +
-                "\n\n" + Object.keys(files).length +
-                "file(s) found"
-            );
-            break;
-
-        case "OPEN":
-            if (!arg) {
-                writeOutput("SINTAXE: OPEN file_name");
-            } else {
-                openFile(arg);
-            }
-            break;
-
-        case "STATUS":
-            writeOutput(`SYSTEM STATUS
-=================
-
-OPERATING SYSTEM
-MEMORY: 640 KB
-DISK: 10 MB
-FLOPPY DISK DRIVE: READY
-NETWORK: NOT AVAILABLE
+EXEMPLO:
+TYPE OPR001.DAT`);break;
+ case "DIR":{const names=Object.keys(files).filter(n=>arg==="ALL"||files[n].cat===currentCategory);show("DIRECTORY C:\\FILES\\"+(arg==="ALL"?"":currentCategory)+"\n"+"=".repeat(30)+"\n\n"+names.map(n=>n.padEnd(13)+" FILE").join("\n")+"\n\n"+names.length+" FILE(S)");break;}
+ case "CD":if(categories.includes(arg))setCategory(arg);else show("SEÇÃO NÃO ENCONTRADA.\nUse HELP para consultar as seções.");break;
+ case "TYPE":if(files[arg])openFile(arg);else show("ARQUIVO NÃO ENCONTRADO.\nUse DIR ALL para listar os arquivos.");break;
+ case "STATUS":show(`SYSTEM STATUS
+=============
+PROCESSOR: 386SX COMPATIBLE
+CONVENTIONAL MEMORY: 640 KB
+HARD DISK: 10 MB
+FLOPPY: READY
+MODEM: NOT INSTALLED
+NETWORK: NOT INSTALLED
 LOCAL FILES: ${Object.keys(files).length}
-
-NO EXTERNAL CONNECTION DETECTED.`);
-            break;
-
-        case "CLEAR":
-            writeOutput("TELA LIMPA.\n\nC:\\> SYSTEM READY.");
-            break;
-
-        default:
-            writeOutput(
-                "COMMAND NOT RECOGNIZED: " + cmd +
-                "\n\nType HELP to see the available commands."
-            );
-    }
+EXTERNAL CONNECTION: NONE`);break;
+ case "CLS":show("C:\\> SISTEMA PRONTO.");break;
+ default:show("COMANDO NÃO RECONHECIDO: "+cmd+"\nDigite HELP para consultar os comandos.");
+ }
 }
-
-commandInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        const value = commandInput.value;
-        commandInput.value = "";
-        runCommand(value);
-    }
-});
-
-function updateClock() {
-    const now = new Date();
-    document.getElementById("clock").textContent =
-        now.toLocaleTimeString("pt-BR", { hour12: false });
-}
-
-
-// Estado persistente: este terminal funciona localmente no navegador.
-const STORAGE_KEY = "lv_pc_state_v1";
-const defaultState = {
-    balance: 500,
-    missionStatus: {"007":"DISPONÍVEL", "008":"DISPONÍVEL"},
-    stock: {
-      "Kit de primeiros socorros": {price:25, qty:8, category:"Enfermaria"},
-      "Bandagens": {price:5, qty:20, category:"Enfermaria"},
-      "Antisséptico": {price:8, qty:10, category:"Enfermaria"},
-      "Analgésicos comuns": {price:10, qty:8, category:"Enfermaria"},
-      "Gaze e esparadrapo": {price:6, qty:15, category:"Enfermaria"},
-      "Faca de serviço": {price:20, qty:4, category:"Arsenal"},
-      "Revólver usado": {price:120, qty:2, category:"Arsenal"},
-      "Pistola usada": {price:150, qty:2, category:"Arsenal"},
-      "Espingarda usada": {price:180, qty:1, category:"Arsenal"},
-      "Munição de pistola (caixa pequena)": {price:15, qty:8, category:"Arsenal"},
-      "Munição de revólver (caixa pequena)": {price:15, qty:8, category:"Arsenal"},
-      "Cartuchos de espingarda (pacote pequeno)": {price:20, qty:5, category:"Arsenal"},
-      "Lanterna usada": {price:15, qty:5, category:"Suprimentos"},
-      "Pilhas (conjunto)": {price:5, qty:12, category:"Suprimentos"},
-      "Mapa local impresso": {price:3, qty:20, category:"Suprimentos"},
-      "Bússola simples": {price:12, qty:3, category:"Suprimentos"},
-      "Máscara de gás usada": {price:45, qty:6, category:"Suprimentos"},
-      "Filtro de reposição": {price:18, qty:12, category:"Suprimentos"},
-      "Luvas de trabalho": {price:8, qty:10, category:"Suprimentos"},
-      "Ferramentas básicas": {price:20, qty:4, category:"Suprimentos"},
-      "Corda (10 metros)": {price:12, qty:5, category:"Suprimentos"},
-      "Mochila de campo": {price:25, qty:4, category:"Suprimentos"},
-      "Cantíl": {price:8, qty:8, category:"Suprimentos"},
-      "Rações para um dia": {price:10, qty:15, category:"Suprimentos"},
-      "Kit de reparo improvisado": {price:15, qty:4, category:"Suprimentos"}
-    },
-    inventory: {},
-    messages: [
-      {date:"27/01/1990", title:"AVISO DA ENFERMARIA", text:"Filtros para máscaras de gás em estoque reduzido."},
-      {date:"26/01/1990", title:"AVISO OPERACIONAL", text:"Evitar a linha ferroviária norte até segunda ordem."},
-      {date:"25/01/1990", title:"ADMINISTRAÇÃO", text:"Inventário de munição atualizado."}
-    ],
-    unlocked: 0,
-    log: []
-};
-function loadState(){
-  try {
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
-    if(!saved) return structuredClone(defaultState);
-    return {...structuredClone(defaultState),...saved, stock:{...structuredClone(defaultState.stock),...(saved.stock||{})}, inventory:saved.inventory||{}, missionStatus:{...defaultState.missionStatus,...(saved.missionStatus||{})}};
-  } catch(e){ return structuredClone(defaultState); }
-}
-let state=loadState();
-function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateStatusbar(); }
-function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function updateStatusbar(){
-  const bar=document.querySelector('.statusbar');
-  if(bar){let spans=bar.querySelectorAll('span'); if(spans[3]) spans[3].textContent='FUNDO: '+state.balance+' ₵';}
-}
-function setActiveNav(view){document.querySelectorAll('.quick-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
-function showView(view, button){
-  setActiveNav(view);
-  if(view==='terminal'){docTitle.textContent='TERMINAL / VISUALIZADOR DE ARQUIVOS';documentView.textContent='Selecione um documento na barra lateral ou digite OPEN nome_do_arquivo na linha de comando.';hint.textContent='FILE VIEWER READY';return;}
-  if(view==='operations') renderOperations();
-  if(view==='inventory') renderInventory();
-  if(view==='database') renderDatabase();
-  if(view==='messages') renderMessages();
-}
-function renderOperations(){
-  docTitle.textContent='CENTRAL DE OPERAÇÕES';
-  const missions=[
-    {id:'007',name:'Recuperação de equipamentos',reward:200,desc:'Recuperar ferramentas e equipamentos de manutenção em um edifício desocupado.',risk:'Desconhecido'},
-    {id:'008',name:'Cobrança de dívida',reward:150,desc:'Ajudar um comerciante a recuperar uma quantia emprestada a um antigo conhecido.',risk:'Conflito potencial'}
-  ];
-  documentView.innerHTML=`<h2 class="view-heading">QUADRO DE TRABALHOS</h2><div class="notice">Selecione uma operação para alterar seu estado. O sistema registra essas mudanças neste navegador.</div><div class="card-grid">${missions.map(m=>{const status=state.missionStatus[m.id]||'DISPONÍVEL';return `<article class="data-card"><h3>[${m.id}] ${esc(m.name)}</h3><p>${esc(m.desc)}</p><p><strong>RECOMPENSA:</strong> ${m.reward} ₵</p><p><strong>RISCO:</strong> ${esc(m.risk)}</p><p><span class="badge">${esc(status)}</span></p><div class="action-row"><select class="input-dark" id="mission-${m.id}" aria-label="Estado da missão ${m.id}">${['DISPONÍVEL','EM ANDAMENTO','CONCLUÍDA','FRACASSADA'].map(v=>`<option ${v===status?'selected':''}>${v}</option>`).join('')}</select><button class="action-btn" onclick="updateMission('${m.id}',${m.reward})">REGISTRAR</button></div></article>`}).join('')}</div><p>TRABALHOS CONCLUÍDOS: ${Object.values(state.missionStatus).filter(v=>v==='CONCLUÍDA').length}</p><p>FUNDOS DA ORGANIZAÇÃO: ${state.balance} ₵</p>`;
-  hint.textContent='OPERATIONS // STATUS PERSISTENTE';
-}
-function updateMission(id,reward){
-  const select=document.getElementById('mission-'+id); if(!select)return;
-  const old=state.missionStatus[id], next=select.value;
-  if(next==='CONCLUÍDA' && old!=='CONCLUÍDA') {state.balance+=reward;state.messages.unshift({date:'27/01/1990',title:'OPERAÇÃO '+id+' CONCLUÍDA',text:'Recompensa de '+reward+' ₵ registrada no fundo da organização.'});}
-  if(old==='CONCLUÍDA' && next!=='CONCLUÍDA') {state.balance=Math.max(0,state.balance-reward);}
-  state.missionStatus[id]=next;state.log.unshift({date:new Date().toLocaleString('pt-BR'),action:'Missão '+id+': '+next});saveState();renderOperations();
-}
-function renderInventory(){
-  docTitle.textContent='INVENTÁRIO COMPARTILHADO';
-  const entries=Object.entries(state.inventory).filter(([n,q])=>q>0);
-  documentView.innerHTML=`<h2 class="view-heading">RECURSOS DA LE VOLEUR</h2><div class="notice">Saldo inicial configurado para 500 ₵ (editável). Compras e alterações ficam salvas neste navegador.</div><div class="card-grid"><article class="data-card"><h3>FUNDO DISPONÍVEL</h3><p style="font-size:22px">${state.balance} ₵</p><p class="muted">Caixa coletivo da base</p><div class="action-row"><input id="fund-input" class="input-dark" type="number" min="0" value="${state.balance}" aria-label="Saldo da organização"><button class="action-btn" onclick="setFunds()">ATUALIZAR</button></div></article><article class="data-card"><h3>ITENS REGISTRADOS</h3><p style="font-size:22px">${entries.reduce((n,[,q])=>n+q,0)}</p><p class="muted">Unidades no inventário compartilhado</p></article></div><h3 class="view-heading">ESTOQUE DA GANGUE</h3>${entries.length?`<table class="data-table"><thead><tr><th>ITEM</th><th>QUANTIDADE</th><th>AÇÃO</th></tr></thead><tbody>${entries.map(([n,q])=>`<tr><td>${esc(n)}</td><td>${q}</td><td><button class="action-btn" onclick="consumeItem('${esc(n)}')">BAIXAR 1</button></td></tr>`).join('')}</tbody></table>`:'<p>Nenhum item registrado no inventário compartilhado.</p>'}<div class="action-row"><button class="action-btn" onclick="showView('shop')">ABRIR CATÁLOGO DE COMPRAS</button><button class="action-btn" onclick="resetInventory()">ZERAR INVENTÁRIO</button></div>`;
-  hint.textContent='INVENTORY // LOCAL STORAGE';
-}
-function setFunds(){const v=Number(document.getElementById('fund-input')?.value);if(!Number.isFinite(v)||v<0){alert('Informe um saldo válido.');return;}state.balance=Math.floor(v);saveState();renderInventory();}
-function consumeItem(name){if(!state.inventory[name])return;state.inventory[name]--;if(state.inventory[name]<=0)delete state.inventory[name];saveState();renderInventory();}
-function resetInventory(){if(!confirm('Zerar todos os itens do inventário compartilhado?'))return;state.inventory={};saveState();renderInventory();}
-function renderShop(category='Todos'){
-  setActiveNav('inventory');docTitle.textContent='CATÁLOGO DE MERCADORES';
-  const items=Object.entries(state.stock).filter(([n,item])=>category==='Todos'||item.category===category);
-  documentView.innerHTML=`<h2 class="view-heading">COMÉRCIO DA BASE</h2><p>Saldo coletivo: <strong>${state.balance} ₵</strong></p><div class="action-row">${['Todos','Enfermaria','Arsenal','Suprimentos'].map(c=>`<button class="action-btn" onclick="renderShop('${c}')">${c.toUpperCase()}</button>`).join('')}</div><div class="card-grid">${items.map(([n,it])=>`<article class="data-card"><h3>${esc(n)}</h3><p>${esc(it.category)}</p><p><strong>${it.price} ₵</strong></p><p>ESTOQUE: ${it.qty}</p><div class="action-row"><button class="action-btn" ${it.qty<1||state.balance<it.price?'disabled':''} onclick="buyItem('${esc(n)}')">COMPRAR 1</button></div></article>`).join('')}</div><div class="action-row"><button class="action-btn" onclick="renderInventory()">VOLTAR AO INVENTÁRIO</button></div>`;
-  hint.textContent='SHOP // COMPRAS REGISTRADAS LOCALMENTE';
-}
-function buyItem(name){const it=state.stock[name];if(!it||it.qty<1||state.balance<it.price)return;it.qty--;state.balance-=it.price;state.inventory[name]=(state.inventory[name]||0)+1;state.log.unshift({date:new Date().toLocaleString('pt-BR'),action:'Compra: '+name});saveState();renderShop(it.category);}
-function renderDatabase(){
-  docTitle.textContent='BASE DE DADOS';
-  const docs=[
-    {name:'OCORRENCIAS.DAT',level:1,desc:'Incidentes conhecidos nos arredores da escola e nas rotas locais.',text:'REGISTRO DE OCORRÊNCIAS\n\n[014] — Ruídos e movimento foram relatados perto de um depósito ferroviário desativado.\n\n[015] — Um morador informou ter visto luzes em um edifício oficialmente desocupado.\n\nOs relatos não foram verificados. Não trate rumores como fatos confirmados.'},
-    {name:'PESSOAS_DESAPARECIDAS.DAT',level:1,desc:'Relatos de desaparecimentos reunidos pela gangue.',text:'REGISTRO DE PESSOAS DESAPARECIDAS\n\nArquivo parcial. Alguns registros foram recebidos de moradores e ainda não foram confirmados.\n\nNenhuma relação entre os casos foi estabelecida.'},
-    {name:'FREQUENCIAS.DAT',level:1,desc:'Anotações sobre frequências de rádio conhecidas.',text:'CADERNO DE FREQUÊNCIAS\n\nFrequências locais não verificadas.\n\nNOTA: não há equipamento de comunicação externo conectado a este terminal.'},
-    {name:'REGISTROS_RESTRITOS.DAT',level:3,desc:'Arquivo marcado como acesso restrito.',text:'REGISTROS RESTRITOS\n\nConteúdo indisponível nesta cópia local.'},
-    {name:'ARQUIVO_CORROMPIDO_01.DAT',level:2,desc:'Documento danificado; conteúdo parcial.',text:'RECUPERAÇÃO PARCIAL\n\n... transferência confirmada ...\n... local de encontro alterado ...\n... nome do responsável [DADOS CORROMPIDOS] ...\n\nO restante do arquivo não pôde ser recuperado.'}
-  ];
-  documentView.innerHTML=`<h2 class="view-heading">DIRETÓRIO DE INVESTIGAÇÃO</h2><div class="notice">Os registros abaixo são notas locais e relatos não confirmados. Alguns arquivos exigem um nível de acesso superior.</div><div class="card-grid">${docs.map((d,i)=>`<article class="data-card"><h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p><p><span class="badge">NÍVEL ${d.level}</span> ${d.level>state.unlocked?'<span class="badge">BLOQUEADO</span>':'<span class="badge">DISPONÍVEL</span>'}</p><div class="action-row"><button class="action-btn" ${d.level>state.unlocked?'disabled':''} onclick="openInvestigation(${i})">ABRIR ARQUIVO</button></div></article>`).join('')}</div><div class="action-row"><label for="access-level">Permissão local:</label><select class="input-dark" id="access-level"><option value="0">Nível 0</option><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option></select><button class="action-btn" onclick="setAccess()">ATUALIZAR PERMISSÃO</button></div><p class="muted">A permissão exibida corresponde ao nível de acesso atualmente configurado neste terminal.</p>`;
-  window._investigationDocs=docs;hint.textContent='DATABASE // ARQUIVOS DE INVESTIGAÇÃO';
-}
-function openInvestigation(i){const d=window._investigationDocs?.[i];if(!d||d.level>state.unlocked)return;docTitle.textContent=d.name;documentView.textContent=d.text;hint.textContent='ARQUIVO DE INVESTIGAÇÃO ABERTO';}
-function setAccess(){const v=Number(document.getElementById('access-level')?.value||0);state.unlocked=Math.max(0,Math.min(3,v));saveState();renderDatabase();}
-function renderMessages(){docTitle.textContent='MENSAGENS INTERNAS';documentView.innerHTML=`<h2 class="view-heading">MURAL DA LE VOLEUR</h2><div class="notice">Comunicados administrativos e operacionais. Use o formulário para registrar avisos entre sessões.</div><div>${state.messages.map(m=>`<div class="message"><strong>[${esc(m.date)}] — ${esc(m.title)}</strong><br>${esc(m.text)}</div>`).join('')||'<p>Nenhum comunicado registrado.</p>'}</div><h3 class="view-heading" style="margin-top:18px">NOVO COMUNICADO</h3><div class="action-row"><input id="msg-title" class="input-dark" maxlength="60" placeholder="TÍTULO DO AVISO"><input id="msg-text" class="input-dark" maxlength="240" placeholder="Mensagem"><button class="action-btn" onclick="addMessage()">PUBLICAR</button></div><div class="action-row"><button class="action-btn" onclick="clearMessages()">LIMPAR MURAL</button></div>`;hint.textContent='MESSAGES // MURAL LOCAL';}
-function addMessage(){const title=document.getElementById('msg-title')?.value.trim(),text=document.getElementById('msg-text')?.value.trim();if(!title||!text){alert('Preencha o título e a mensagem.');return;}state.messages.unshift({date:'27/01/1990',title,text});saveState();renderMessages();}
-function clearMessages(){if(!confirm('Apagar todas as mensagens do mural?'))return;state.messages=[];saveState();renderMessages();}
-// Acesso rápido pelo comando OPEN e diretórios de investigação.
-const originalOpenFile=openFile;
-openFile=function(name){
-  const key=name.toUpperCase();
-  if(key==='PESSOAS_DESAPARECIDAS.DAT'||key==='FREQUENCIAS.DAT'||key==='REGISTROS_RESTRITOS.DAT'||key==='ARQUIVO_CORROMPIDO_01.DAT'){showView('database');const docs=window._investigationDocs||[];const i=docs.findIndex(d=>d.name===key);if(i>=0)openInvestigation(i);return;}
-  originalOpenFile(name);setActiveNav('terminal');
-};
-// Complementa o comando HELP com as funções da central.
-const originalRunCommand=runCommand;
-runCommand=function(raw){
-  const parts=raw.trim().split(/\s+/), cmd=(parts[0]||'').toUpperCase(), arg=(parts.slice(1).join(' ')||'').toUpperCase();
-  if(cmd==='SHOP'){renderShop(arg||'Todos');return;}
-  if(cmd==='MISSIONS'){showView('operations');return;}
-  if(cmd==='INVENTORY'){showView('inventory');return;}
-  if(cmd==='MESSAGES'){showView('messages');return;}
-  if(cmd==='DATABASE'){showView('database');return;}
-  if(cmd==='HELP'){writeOutput('COMANDOS DISPONÍVEIS\n====================\nHELP              Ajuda\nDIR               Lista arquivos\nOPEN nome         Abre um arquivo\nSTATUS            Estado do sistema\nCLEAR             Limpa a saída\nMISSIONS          Central de operações\nINVENTORY         Inventário compartilhado\nSHOP              Catálogo dos mercadores\nDATABASE          Arquivos de investigação\nMESSAGES          Mural interno\nOPEN RESIDENTES.DAT  Registro da comunidade\nOPEN ESCOLA.DAT      Instalações da escola\nOPEN DISTRIBUICAO.DAT Rações e suprimentos\nOPEN OCORRENCIAS.DAT Incidentes internos\n\nUse os botões superiores para navegar.');setActiveNav('terminal');return;}
-  originalRunCommand(raw);
-};
-// Encaminha o catálogo a partir do botão de inventário e atualiza a barra de estado.
-const oldShowView=showView;
-showView=function(view,button){if(view==='shop'){renderShop();return;}oldShowView(view,button);};
-
-renderFiles();
-updateClock();
-updateStatusbar();
-setInterval(updateClock, 1000);
-
-setTimeout(() => {
-    document.getElementById("boot").classList.add("hidden");
-    commandInput.focus();
-}, 2200);
+document.getElementById("command").addEventListener("keydown",e=>{if(e.key==="Enter"){const v=e.target.value;e.target.value="";runCommand(v);}});
+function updateClock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("pt-BR",{hour12:false})+" / RTC";}
+renderFiles();updateClock();setInterval(updateClock,1000);
+setTimeout(()=>{document.getElementById("boot").classList.add("hidden");document.getElementById("command").focus();},1700);
 </script>
-
 </body>
 </html>
