@@ -1,22 +1,1083 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spina di Rosula — Sistema</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Spina di Rosula &mdash; Sistema
+  </title>
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
 :root{--paper:#e7e3d6;--light:#f1eee2;--ink:#1c1a16;--red:#a3271f;--purple:#4b463d;--rule:#8a8471;--field:#dcd7c6;--night:#100e0b}*{box-sizing:border-box}body{margin:0;background:var(--night);font:13px 'IBM Plex Mono',monospace;color:var(--ink);display:flex;min-height:100vh}nav{width:210px;flex-shrink:0;background:var(--light);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--rule)}nav b{display:block;color:var(--ink);margin-bottom:10px;font-weight:600}nav a.home-link{margin-bottom:12px;border-left:0;border-bottom:1px solid var(--rule);padding:8px 5px;font-weight:600}nav a.home-link:hover{background:var(--field)}nav a{display:block;color:var(--ink);text-decoration:none;font-size:11px;padding:5px;border-left:2px solid transparent}nav a:hover{border-color:var(--red);background:var(--field)}main{flex:1;padding:24px 16px 60px;display:flex;justify-content:center}.doc{width:100%;max-width:800px;background:var(--paper);border:1px solid #55503f;box-shadow:0 20px 50px #0008}.cover{padding:26px 30px;border-bottom:3px double var(--ink)}.cover small{color:var(--ink);letter-spacing:1px}.cover h1{font:600 25px 'IBM Plex Mono',monospace;margin:5px 0}section{padding:16px 30px;border-bottom:1px solid var(--rule)}h2{font:600 15px 'IBM Plex Mono',monospace;text-transform:none;letter-spacing:0;margin:0 0 10px}h2 span{background:var(--ink);color:var(--light);font-size:11px;padding:2px 6px;margin-right:6px}h3{font:600 12px 'IBM Plex Mono',monospace;color:var(--ink);margin:14px 0 6px}p{line-height:1.5;margin:5px 0 9px}ul{line-height:1.5;margin:5px 0 9px;padding-left:20px}strong{color:var(--ink);font-weight:600}code{background:var(--field);padding:1px 4px}table{width:100%;border-collapse:collapse;font-size:11.5px;margin:7px 0 10px}th{text-align:left;text-transform:uppercase;font-size:9px;color:var(--purple);border-bottom:2px solid var(--ink)}td,th{padding:5px 6px;border-bottom:1px solid var(--rule);vertical-align:top}.power{background:var(--field);border:1px solid var(--rule);padding:9px 11px;margin:7px 0}.power b{font-family:'Courier Prime',monospace}.meta{font-size:10px;color:#5b574f;margin:3px 0}.foot{padding:14px 30px;color:#5b574f;font-size:10px}@media(max-width:760px){body{display:block}nav{width:100%;height:auto;position:relative;border:0;border-bottom:1px solid var(--rule)}main{padding:10px}.cover,section{padding:16px}.cover h1{font-size:21px}}
-</style></head><body><nav><a class="home-link" href="https://pe-vargas.github.io/sdr/index.html">← Página inicial</a><b>SUMÁRIO</b><a href="#conceito">01 · Conceito</a><a href="#atributos">02 · Atributos e perícias</a><a href="#feridas">03 · HP e Feridas</a><a href="#poder">04 · Poderes</a><a href="#combate">05 · Combate e críticos</a><a href="#progressao">06 · Progressão</a><a href="#criacao">07 · Criação</a><a href="#equipamento">08 · Equipamento</a><a href="#gangues">09 · Gangues</a><a href="#grupo">10 · Mecânica de gangue</a><a href="#social">11 · Social</a><a href="#policia">12 · Polícia e investigação</a></nav><main><article class="doc"><header class="cover"><small>SISTEMA</small><h1>SPINA DI ROSULA</h1><p>Regras para consultar durante a sessão.</p></header>
-<section id="conceito"><h2><span>01</span> Conceito</h2><p>Os personagens começam como recrutas da <strong>Le Voleur</strong> (lê vo-LÖR), a menor e mais perseguida gangue de Ashgate. Cada um tem um poder próprio, inspirado em uma obra literária. Brigas são perigosas: um ferimento grave pode matar.</p></section>
-<section id="atributos"><h2><span>02</span> Atributos e perícias</h2><p>Distribua estes valores entre os seis atributos: <code>15, 14, 13, 12, 10, 8</code>.</p><p><strong>Teste:</strong> <code>d20 + modificador do atributo + Calibre (se treinado) contra a CD</code>. Calibre é o bônus de treino: começa em +2 e aumenta com o nível.</p><table><tr><th>Atributo</th><th>Perícias</th></tr><tr><td>Força</td><td>Vigor — esforço físico, correr, escalar, arrombar</td></tr><tr><td>Destreza</td><td>Furtividade — esconder/seguir; Equilíbrio — manter-se firme; Roubo — mãos rápidas, destrancar</td></tr><tr><td>Inteligência</td><td>Faro — pistas e dedução; Manha de Rua — submundo e território; Mecânica — consertos, montagem, documentos</td></tr><tr><td>Sabedoria</td><td>Alerta — perceber perigo; Leitura — mentiras e intenções; Resistência — dor e pressão</td></tr><tr><td>Carisma</td><td>Lábia — convencer; Ameaça — intimidar; Disfarce — blefar/assumir identidade; Presença — magnetismo</td></tr></table><p>No nível 1, escolha 4 perícias. Sua Origem dá mais uma, e Le Voleur concede <strong>Manha de Rua</strong>. Você começa com 6 perícias treinadas.</p></section>
-<section id="feridas"><h2><span>03</span> HP e Feridas</h2><p><strong>HP:</strong> <code>10 + modificador de Constituição + bônus de Vigor</code>. O dano tira HP. Quando chegar a 0, cada novo acerto causa uma Ferida:</p><ul><li><strong>Leve:</strong> -2 em testes físicos.</li><li><strong>Grave:</strong> -4 em testes físicos e teste de Morte de Constituição; falha causa sangramento e morte em poucos turnos sem socorro.</li><li><strong>Fatal:</strong> morte imediata.</li></ul></section>
-<section id="poder"><h2><span>04</span> Poder</h2><p>Cada personagem tem um poder discreto, inspirado em uma obra literária. Escolha um dos poderes abaixo ou crie o seu com aprovação do mestre. Você tem <strong>4 usos por descanso curto</strong>. As categorias são Corpo, Verdade, Vínculo, Ausência e Consequência.</p>
-<div class="power"><b>O Coração Delator — Corpo</b><div class="meta">Edgar Allan Poe · 1 uso · Ação bônus · pessoal · 1 cena</div>Ignore a penalidade de uma Ferida Grave até o fim da cena; seu próximo ataque corpo a corpo causa +1d6 de dano.</div>
-<div class="power"><b>Mrs. Dalloway — Verdade</b><div class="meta">Virginia Woolf · 1 uso · Ação bônus · 9 m · instantâneo</div>Seu próximo ataque contra um alvo tem vantagem. Se for crítico, a Ferida aumenta mais um grau.</div>
-<div class="power"><b>O Morro dos Ventos Uivantes — Vínculo</b><div class="meta">Emily Brontë · 1 uso · Reação · 9 m · 1 rodada</div>Quando um aliado é atacado, torne-se o alvo e tenha vantagem na Defesa contra esse ataque.</div>
-<div class="power"><b>A Metamorfose — Ausência</b><div class="meta">Franz Kafka · 1 uso · Ação bônus · pessoal · 1 rodada</div>Ataques contra você têm desvantagem; você pode atravessar inimigos livremente.</div>
-<div class="power"><b>Macbeth — Consequência: Presságio de Sangue</b><div class="meta">William Shakespeare · 1 uso · Reação · 9 m · até o fim do seu próximo turno</div>Escolha uma criatura visível. Se ela fizer um ataque ofensivo e acertar antes do fim do seu próximo turno, você pode reagir: ela testa Constituição contra sua CD. Falha: -2 na próxima rolagem de ataque ou teste de atributo. Só uma criatura pode ser marcada por vez. Não prevê o futuro; faz uma escolha carregar consequências.</div></section>
-<section id="combate"><h2><span>05</span> Combate e críticos</h2><p><strong>Na rodada, cada personagem pode usar uma Ação, uma Ação Bônus, seu Movimento e uma Reação. Com a Ação, pode atacar, usar um poder, ajudar ou se esconder.</p><p><strong>Iniciativa:</strong> <code>d20 + mod. Destreza</code>. <strong>Ataque:</strong> <code>d20 + mod. atributo vs. Defesa</code>. <strong>Defesa:</strong> <code>10 + mod. Destreza + proteção</code>. Vantagem/desvantagem: role 2d20 e use o maior/menor.</p><p><strong>Crítico (20 natural):</strong> dano máximo de todos os dados (arma e bônus), mais modificadores; Ferida causada sobe um grau. <strong>Erro crítico (1 natural):</strong> role 1d100 na tabela de complicações.</p><details><summary>Faixas do erro crítico</summary><p>01–10: recuo/autoferimento; 11–20: cai e fica exposto; 21–30: perde a arma; 31–40: exposição tática; 41–50: ferimento leve na mão/braço; 51–60: acerta alvo errado; 61–70: chama atenção; 71–80: arma quebra ou fica sem munição; 81–90: arma sai de vista; 91–100: autoferimento grave (no 100, dano total da arma).</p><p>A tabela completa, com 100 resultados, está em <code>tabela-erro-critico-d100.md</code>.</p></details></section>
-<section id="progressao"><h2><span>06</span> Progressão (níveis 1–10)</h2><p>Você ganha XP ao completar missões, participar de combates e realizar outros feitos.</p><table><tr><th>Nível</th><th>XP</th><th>Calibre</th><th>Usos</th></tr><tr><td>1</td><td>0</td><td>+2</td><td>4</td></tr><tr><td>2</td><td>300</td><td>+2</td><td>4</td></tr><tr><td>3</td><td>900</td><td>+2</td><td>4</td></tr><tr><td>4</td><td>2.000</td><td>+3</td><td>5</td></tr><tr><td>5</td><td>3.500</td><td>+3</td><td>5</td></tr><tr><td>6</td><td>5.500</td><td>+3</td><td>5</td></tr><tr><td>7</td><td>8.000</td><td>+4</td><td>6</td></tr><tr><td>8</td><td>11.000</td><td>+4</td><td>6</td></tr><tr><td>9</td><td>15.000</td><td>+4</td><td>6</td></tr><tr><td>10</td><td>20.000</td><td>+5</td><td>7</td></tr></table></section>
-<section id="criacao"><h2><span>07</span> Criação de personagem</h2><ol><li>Distribua os atributos.</li><li>Escolha uma Origem e receba sua perícia.</li><li>Escolha 4 perícias treinadas; Manha de Rua é automática.</li><li>Escolha/crie um poder e, opcionalmente, uma Especialização de Combate.</li><li>Calcule HP e Defesa; anote 4 usos de poder.</li></ol><h3>Origens</h3><table><tr><th>Origem</th><th>Perícia</th><th>Benefício</th></tr><tr><td>Ex-detento</td><td>Ameaça</td><td>Reputação temida</td></tr><tr><td>Filho de comerciante</td><td>Lábia</td><td>Mais dinheiro/contatos</td></tr><tr><td>Órfão de rua</td><td>Furtividade</td><td>Vantagem em perseguições urbanas</td></tr><tr><td>Ex-policial/informante</td><td>Faro</td><td>1 contato na polícia</td></tr><tr><td>Nascido na gangue</td><td>Manha de Rua</td><td>Reputação inicial maior</td></tr><tr><td>Autodidata</td><td>Mecânica</td><td>Lê documentos complexos</td></tr><tr><td>Trabalhador braçal</td><td>Vigor</td><td>Suporta trabalho físico extremo</td></tr><tr><td>Trapaceiro de rua</td><td>Disfarce</td><td>Finge ser outra pessoa com facilidade</td></tr></table><h3>Especializações (opcionais)</h3><table><tr><th>Especialização</th><th>Bônus</th></tr><tr><td>Combatente</td><td>+1 dano com armas brancas/de impacto; vantagem em Vigor desarmado.</td></tr><tr><td>Pistoleiro</td><td>Recarga não gasta Ação; vantagem no primeiro ataque do combate.</td></tr><tr><td>Atirador</td><td>Ignora penalidade contra alvo em movimento/coberto; vantagem a 15 m ou mais.</td></tr></table></section>
-<section id="equipamento"><h2><span>08</span> Equipamento</h2><table><tr><th>Categoria</th><th>Dano</th></tr><tr><td>Improvisadas</td><td>1d4</td></tr><tr><td>Armas brancas</td><td>1d6</td></tr><tr><td>Impacto</td><td>1d8</td></tr><tr><td>Fogo leves (pistolas, espingardas, rifles automáticos)</td><td>1d10</td></tr><tr><td>Fogo pesadas (precisão/sniper)</td><td>1d12</td></tr><tr><td>Explosivos</td><td>1d12 em área</td></tr></table><h3>Metanfetamina</h3><p>Ação bônus: por 3 rodadas, movimento dobrado, +2 Defesa, vantagem em testes/resistências de Destreza e 1 Ação extra por rodada (Atacar, Correr, Desengajar, Esconder-se ou Usar Item). Depois, não pode agir nem se mover até após seu próximo turno. Segundo uso na cena: Resistência CD 15 ou Ferida Grave por overdose.</p><h3>Med-kits</h3><table><tr><th>Tipo / custo</th><th>Uso e efeito</th></tr><tr><td>Pequeno · $30–50</td><td>Ação bônus, dentro/fora de combate: recupera 1d6+2 HP; não cura Ferida.</td></tr><tr><td>Médio · $80–120</td><td>Ação completa: 2d6+4 HP ou estabiliza Ferida Grave (penalidade continua até tratamento completo). Em combate, Mecânica/Resistência CD 12; fora, automático.</td></tr><tr><td>Grande · $200–300 (raro)</td><td>10 min, fora de combate: cura todo HP, remove Ferida Leve ou reduz Grave para Leve. Mecânica CD 15; erro crítico piora a Ferida.</td></tr></table></section>
-<section id="gangues"><h2><span>09</span> Gangues de Ashgate</h2><table><tr><th>Gangue</th><th>Ideologia</th><th>Nome / região</th></tr><tr><td>Il Piacere (eel pya-TCHÉ-re)</td><td>Só a Vontade é Real</td><td>Italiano, “O Prazer” (D’Annunzio) · Norte</td></tr><tr><td>Besy (BIÉ-si)</td><td>A Dor Redime</td><td>Russo, “Os Possuídos” (Dostoiévski) · Leste</td></tr><tr><td>Der Prozess (dér PRÓ-tsess)</td><td>A Palavra é Lei</td><td>Alemão, “O Processo” (Kafka) · Oeste</td></tr><tr><td>Le Voleur (lê vo-LÖR)</td><td>O Lixo Também Brilha</td><td>Francês, “O Ladrão” (Genet) · Sul</td></tr></table><p>Il Piacere é a mais forte; Le Voleur, a menor e mais perseguida.</p></section>
-<section id="grupo"><h2><span>10</span> Mecânica de gangue</h2><ul><li><strong>Reputação (0–5):</strong> compartilhada; muda com missões, vitórias e exposição pública.</li><li><strong>Território:</strong> zonas compartilhadas, cada uma oferecendo esconderijo, renda, contatos ou arsenal.</li><li><strong>Respeito pessoal:</strong> individual; aumenta ao se arriscar pelo grupo e cai com traições. Define o posto: Recruta → Soldado → Braço de Confiança → Círculo Interno.</li></ul></section>
-<section id="social"><h2><span>11</span> Regras sociais</h2><p>Resolva com um teste de perícia contra CD, sem rodadas. Contra NPC importante, teste oposto à Leitura do alvo. Falha piora a situação (desconfiança, hostilidade ou informação errada).</p><table><tr><th>Dificuldade</th><th>CD</th></tr><tr><td>Fácil</td><td>10</td></tr><tr><td>Médio</td><td>15</td></tr><tr><td>Difícil</td><td>20</td></tr><tr><td>Muito difícil</td><td>25</td></tr></table></section>
-<section id="policia"><h2><span>12</span> Polícia e investigação</h2><p>A polícia voltou a patrulhar as ruas e investigar as gangues. Ela pode atrapalhar os planos dos personagens, mas não aparece em toda missão nem sabe de tudo. Sua reação depende do que viu e do que consegue provar.</p><h3>Atenção policial do grupo (0–5)</h3><p>Mostra o quanto a polícia está de olho na gangue ou no grupo. Isso não quer dizer que todos os integrantes já foram identificados.</p><table><tr><th>Nível</th><th>Estado / efeito</th></tr><tr><td>0</td><td>Sem investigação direcionada.</td></tr><tr><td>1</td><td>Observado: ocorrências chamam atenção; podem fazer perguntas.</td></tr><tr><td>2</td><td>Associado: suspeita de ligação entre ocorrências e gangue.</td></tr><tr><td>3</td><td>Investigado: depoimentos e evidências são reunidos.</td></tr><tr><td>4</td><td>Alvo de operação: vigilância, buscas ou mandados contra locais/integrantes conhecidos.</td></tr><tr><td>5</td><td>Prioridade: operações e recursos maiores.</td></tr></table><p><strong>Aumenta</strong> quando ficam provas, surgem testemunhas confiáveis, há violência em público ou vários crimes apontam para o grupo. Uma ação discreta não aumenta o nível por si só. <strong>Diminui</strong> quando a polícia perde pistas, se ocupa com outros casos ou passa um tempo sem novas ocorrências. Provas, mandados e registros individuais continuam existindo.</p><h3>Calor local</h3><p>O Calor Local mostra a situação de um bairro e pode mudar com o tempo: <strong>Calma</strong> (patrulhamento normal), <strong>Vigiada</strong> (mais viaturas e abordagens) ou <strong>Sob operação</strong> (bloqueios, buscas ou reforço policial). Isso não muda automaticamente a Atenção do Grupo. Quando houver risco, dê aos jogadores algum sinal, como viaturas ou bloqueios.</p><h3>Pistas e identificação</h3><p>Diferencie três coisas: <strong>ocorrência</strong> (o que aconteceu), <strong>evidência</strong> (o que foi encontrado) e <strong>ligação</strong> (o que aponta para alguém). Se não estiver claro o que a polícia descobre, use Faro para cruzar pistas ou Alerta para notar algo durante uma vigilância. CDs: 10, 15, 20 ou 25. Não precisa rolar para descobrir algo que as pistas já deixam claro. Os personagens podem investigar ou despistar usando Faro, Alerta, Manha de Rua e Disfarce.</p><p>Uma pessoa pode ter visto um personagem sem reconhecer quem era. E reconhecer alguém não significa que a polícia tenha confirmado sua identidade. Leve em conta distância, iluminação, tempo de contato, familiaridade, disfarce e qualidade da descrição. Na ficha, anote apenas o que a polícia de fato sabe — e marque quando houver dúvida.</p><h3>Abordagem, detenção e prisão</h3><ul><li><strong>Abordagem:</strong> perguntas/verificação; pode terminar sem consequência.</li><li><strong>Detenção:</strong> custódia enquanto a ocorrência é apurada.</li><li><strong>Prisão:</strong> acusação ou mandado; o mestre define efeitos e tempo fora de ação.</li></ul><p>Resistência serve para suportar pressão; Lábia/Disfarce para conversa ou blefe. Não apagam provas nem garantem evitar consequências. Ameaçar ou resistir fisicamente pode agravar a situação.</p><h3>Registro individual e 1990</h3><p>Na ficha, anote identificação, antecedentes, acusações, prisões, condenações e mandados em campos separados. Suspeita não é prova, e acusação não é condenação. Os registros também podem estar incompletos ou errados. O mestre controla a Atenção do Grupo e o Calor Local.</p><p>Lembre que a história se passa em 1990. A polícia trabalha com telefonemas, rádio, arquivos em papel, fotografias, informantes, vigilância presencial, interrogatórios e testemunhas. Não existe reconhecimento facial automatizado, rastreamento de celular ou GPS em tempo real. A polícia está presente e pode ser eficiente, mas também tem limites, prioridades e conflitos internos.</p></section><footer class="foot">SPINA DI ROSULA · Referência de regras</footer></article></main></body></html>
+  </style>
+ </head>
+ <body>
+  <nav>
+   <a class="home-link" href="https://pe-vargas.github.io/sdr/index.html">
+    &larr; P&aacute;gina inicial
+   </a>
+   <b>
+    SUM&Aacute;RIO
+   </b>
+   <a href="#conceito">
+    01 &middot; Conceito
+   </a>
+   <a href="#atributos">
+    02 &middot; Atributos e per&iacute;cias
+   </a>
+   <a href="#feridas">
+    03 &middot; HP e Feridas
+   </a>
+   <a href="#poder">
+    04 &middot; Poderes
+   </a>
+   <a href="#combate">
+    05 &middot; Combate e cr&iacute;ticos
+   </a>
+   <a href="#progressao">
+    06 &middot; Progress&atilde;o
+   </a>
+   <a href="#criacao">
+    07 &middot; Cria&ccedil;&atilde;o
+   </a>
+   <a href="#equipamento">
+    08 &middot; Equipamento
+   </a>
+   <a href="#gangues">
+    09 &middot; Gangues
+   </a>
+   <a href="#grupo">
+    10 &middot; Mec&acirc;nica de gangue
+   </a>
+   <a href="#social">
+    11 &middot; Social
+   </a>
+   <a href="#policia">
+    12 &middot; Pol&iacute;cia e investiga&ccedil;&atilde;o
+   </a>
+  </nav>
+  <main>
+   <article class="doc">
+    <header class="cover">
+     <small>
+      SISTEMA
+     </small>
+     <h1>
+      SPINA DI ROSULA
+     </h1>
+     <p>
+      Regras para consultar durante a sess&atilde;o.
+     </p>
+    </header>
+    <section id="conceito">
+     <h2>
+      <span>
+       01
+      </span>
+      Conceito
+     </h2>
+     <p>
+      Os personagens come&ccedil;am como recrutas da
+      <strong>
+       Le Voleur
+      </strong>
+      (l&ecirc; vo-L&Ouml;R), a menor e mais perseguida gangue de Ashgate. Cada um tem um poder pr&oacute;prio, inspirado em uma obra liter&aacute;ria. Brigas s&atilde;o perigosas: um ferimento grave pode matar.
+     </p>
+    </section>
+    <section id="atributos">
+     <h2>
+      <span>
+       02
+      </span>
+      Atributos e per&iacute;cias
+     </h2>
+     <p>
+      Distribua estes valores entre os seis atributos:
+      <code>
+       15, 14, 13, 12, 10, 8
+      </code>
+      .
+     </p>
+     <p>
+      <strong>
+       Teste:
+      </strong>
+      <code>
+       d20 + modificador do atributo + Calibre (se treinado) contra a CD
+      </code>
+      . Calibre &eacute; o b&ocirc;nus de treino: come&ccedil;a em +2 e aumenta com o n&iacute;vel.
+     </p>
+     <table>
+      <tr>
+       <th>
+        Atributo
+       </th>
+       <th>
+        Per&iacute;cias
+       </th>
+      </tr>
+      <tr>
+       <td>
+        For&ccedil;a
+       </td>
+       <td>
+        Vigor &mdash; esfor&ccedil;o f&iacute;sico, correr, escalar, arrombar
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Destreza
+       </td>
+       <td>
+        Furtividade &mdash; esconder/seguir; Equil&iacute;brio &mdash; manter-se firme; Roubo &mdash; m&atilde;os r&aacute;pidas, destrancar
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Intelig&ecirc;ncia
+       </td>
+       <td>
+        Faro &mdash; pistas e dedu&ccedil;&atilde;o; Manha de Rua &mdash; submundo e territ&oacute;rio; Mec&acirc;nica &mdash; consertos, montagem, documentos
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Sabedoria
+       </td>
+       <td>
+        Alerta &mdash; perceber perigo; Leitura &mdash; mentiras e inten&ccedil;&otilde;es; Resist&ecirc;ncia &mdash; dor e press&atilde;o
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Carisma
+       </td>
+       <td>
+        L&aacute;bia &mdash; convencer; Amea&ccedil;a &mdash; intimidar; Disfarce &mdash; blefar/assumir identidade; Presen&ccedil;a &mdash; magnetismo
+       </td>
+      </tr>
+     </table>
+     <p>
+      No n&iacute;vel 1, escolha 4 per&iacute;cias. Sua Origem d&aacute; mais uma, e Le Voleur concede
+      <strong>
+       Manha de Rua
+      </strong>
+      . Voc&ecirc; come&ccedil;a com 6 per&iacute;cias treinadas.
+     </p>
+    </section>
+    <section id="feridas">
+     <h2>
+      <span>
+       03
+      </span>
+      HP e Feridas
+     </h2>
+     <p>
+      <strong>
+       HP:
+      </strong>
+      <code>
+       10 + modificador de Constitui&ccedil;&atilde;o + b&ocirc;nus de Vigor
+      </code>
+      . O dano tira HP. Quando chegar a 0, cada novo acerto causa uma Ferida:
+     </p>
+     <ul>
+      <li>
+       <strong>
+        Leve:
+       </strong>
+       -2 em testes f&iacute;sicos.
+      </li>
+      <li>
+       <strong>
+        Grave:
+       </strong>
+       -4 em testes f&iacute;sicos e teste de Morte de Constitui&ccedil;&atilde;o; falha causa sangramento e morte em poucos turnos sem socorro.
+      </li>
+      <li>
+       <strong>
+        Fatal:
+       </strong>
+       morte imediata.
+      </li>
+     </ul>
+    </section>
+    <section id="poder">
+     <h2>
+      <span>
+       04
+      </span>
+      Poder
+     </h2>
+     <p>
+      Cada personagem tem um poder discreto, inspirado em uma obra liter&aacute;ria. Escolha um dos poderes abaixo ou crie o seu com aprova&ccedil;&atilde;o do mestre. Voc&ecirc; tem
+      <strong>
+       4 usos por descanso curto
+      </strong>
+      . As categorias s&atilde;o Corpo, Verdade, V&iacute;nculo, Aus&ecirc;ncia e Consequ&ecirc;ncia.
+     </p>
+     <div class="power">
+      <b>
+       O Cora&ccedil;&atilde;o Delator &mdash; Corpo
+      </b>
+      <div class="meta">
+       Edgar Allan Poe &middot; 1 uso &middot; A&ccedil;&atilde;o b&ocirc;nus &middot; pessoal &middot; 1 cena
+      </div>
+      Ignore a penalidade de uma Ferida Grave at&eacute; o fim da cena; seu pr&oacute;ximo ataque corpo a corpo causa +1d6 de dano.
+     </div>
+     <div class="power">
+      <b>
+       Mrs. Dalloway &mdash; Verdade
+      </b>
+      <div class="meta">
+       Virginia Woolf &middot; 1 uso &middot; A&ccedil;&atilde;o b&ocirc;nus &middot; 9 m &middot; instant&acirc;neo
+      </div>
+      Seu pr&oacute;ximo ataque contra um alvo tem vantagem. Se for cr&iacute;tico, a Ferida aumenta mais um grau.
+     </div>
+     <div class="power">
+      <b>
+       O Morro dos Ventos Uivantes &mdash; V&iacute;nculo
+      </b>
+      <div class="meta">
+       Emily Bront&euml; &middot; 1 uso &middot; Rea&ccedil;&atilde;o &middot; 9 m &middot; 1 rodada
+      </div>
+      Quando um aliado &eacute; atacado, torne-se o alvo e tenha vantagem na Defesa contra esse ataque.
+     </div>
+     <div class="power">
+      <b>
+       A Metamorfose &mdash; Aus&ecirc;ncia
+      </b>
+      <div class="meta">
+       Franz Kafka &middot; 1 uso &middot; A&ccedil;&atilde;o b&ocirc;nus &middot; pessoal &middot; 1 rodada
+      </div>
+      Ataques contra voc&ecirc; t&ecirc;m desvantagem; voc&ecirc; pode atravessar inimigos livremente.
+     </div>
+     <div class="power">
+      <b>
+       Macbeth &mdash; Consequ&ecirc;ncia: Press&aacute;gio de Sangue
+      </b>
+      <div class="meta">
+       William Shakespeare &middot; 1 uso &middot; Rea&ccedil;&atilde;o &middot; 9 m &middot; at&eacute; o fim do seu pr&oacute;ximo turno
+      </div>
+      Escolha uma criatura vis&iacute;vel. Se ela fizer um ataque ofensivo e acertar antes do fim do seu pr&oacute;ximo turno, voc&ecirc; pode reagir: ela testa Constitui&ccedil;&atilde;o contra sua CD. Falha: -2 na pr&oacute;xima rolagem de ataque ou teste de atributo. S&oacute; uma criatura pode ser marcada por vez. N&atilde;o prev&ecirc; o futuro; faz uma escolha carregar consequ&ecirc;ncias.
+     </div>
+    </section>
+    <section id="combate">
+     <h2>
+      <span>
+       05
+      </span>
+      Combate e cr&iacute;ticos
+     </h2>
+     <p>
+      <strong>
+       Na rodada, cada personagem pode usar uma A&ccedil;&atilde;o, uma A&ccedil;&atilde;o B&ocirc;nus, seu Movimento e uma Rea&ccedil;&atilde;o. Com a A&ccedil;&atilde;o, pode atacar, usar um poder, ajudar ou se esconder.
+      </strong>
+     </p>
+     <p>
+      <strong>
+       Iniciativa:
+      </strong>
+      <code>
+       d20 + mod. Destreza
+      </code>
+      .
+      <strong>
+       Ataque:
+      </strong>
+      <code>
+       d20 + mod. atributo vs. Defesa
+      </code>
+      .
+      <strong>
+       Defesa:
+      </strong>
+      <code>
+       10 + mod. Destreza + prote&ccedil;&atilde;o
+      </code>
+      . Vantagem/desvantagem: role 2d20 e use o maior/menor.
+     </p>
+     <p>
+      <strong>
+       Cr&iacute;tico (20 natural):
+      </strong>
+      dano m&aacute;ximo de todos os dados (arma e b&ocirc;nus), mais modificadores; Ferida causada sobe um grau.
+      <strong>
+       Erro cr&iacute;tico (1 natural):
+      </strong>
+      role 1d100 na tabela de complica&ccedil;&otilde;es.
+     </p>
+     <details>
+      <summary>
+       Faixas do erro cr&iacute;tico
+      </summary>
+      <p>
+       01&ndash;10: recuo/autoferimento; 11&ndash;20: cai e fica exposto; 21&ndash;30: perde a arma; 31&ndash;40: exposi&ccedil;&atilde;o t&aacute;tica; 41&ndash;50: ferimento leve na m&atilde;o/bra&ccedil;o; 51&ndash;60: acerta alvo errado; 61&ndash;70: chama aten&ccedil;&atilde;o; 71&ndash;80: arma quebra ou fica sem muni&ccedil;&atilde;o; 81&ndash;90: arma sai de vista; 91&ndash;100: autoferimento grave (no 100, dano total da arma).
+      </p>
+      <p>
+       A tabela completa, com 100 resultados, est&aacute; em
+       <code>
+        tabela-erro-critico-d100.md
+       </code>
+       .
+      </p>
+     </details>
+    </section>
+    <section id="progressao">
+     <h2>
+      <span>
+       06
+      </span>
+      Progress&atilde;o (n&iacute;veis 1&ndash;10)
+     </h2>
+     <p>
+      Voc&ecirc; ganha XP ao completar miss&otilde;es, participar de combates e realizar outros feitos.
+     </p>
+     <table>
+      <tr>
+       <th>
+        N&iacute;vel
+       </th>
+       <th>
+        XP
+       </th>
+       <th>
+        Calibre
+       </th>
+       <th>
+        Usos
+       </th>
+      </tr>
+      <tr>
+       <td>
+        1
+       </td>
+       <td>
+        0
+       </td>
+       <td>
+        +2
+       </td>
+       <td>
+        4
+       </td>
+      </tr>
+      <tr>
+       <td>
+        2
+       </td>
+       <td>
+        300
+       </td>
+       <td>
+        +2
+       </td>
+       <td>
+        4
+       </td>
+      </tr>
+      <tr>
+       <td>
+        3
+       </td>
+       <td>
+        900
+       </td>
+       <td>
+        +2
+       </td>
+       <td>
+        4
+       </td>
+      </tr>
+      <tr>
+       <td>
+        4
+       </td>
+       <td>
+        2.000
+       </td>
+       <td>
+        +3
+       </td>
+       <td>
+        5
+       </td>
+      </tr>
+      <tr>
+       <td>
+        5
+       </td>
+       <td>
+        3.500
+       </td>
+       <td>
+        +3
+       </td>
+       <td>
+        5
+       </td>
+      </tr>
+      <tr>
+       <td>
+        6
+       </td>
+       <td>
+        5.500
+       </td>
+       <td>
+        +3
+       </td>
+       <td>
+        5
+       </td>
+      </tr>
+      <tr>
+       <td>
+        7
+       </td>
+       <td>
+        8.000
+       </td>
+       <td>
+        +4
+       </td>
+       <td>
+        6
+       </td>
+      </tr>
+      <tr>
+       <td>
+        8
+       </td>
+       <td>
+        11.000
+       </td>
+       <td>
+        +4
+       </td>
+       <td>
+        6
+       </td>
+      </tr>
+      <tr>
+       <td>
+        9
+       </td>
+       <td>
+        15.000
+       </td>
+       <td>
+        +4
+       </td>
+       <td>
+        6
+       </td>
+      </tr>
+      <tr>
+       <td>
+        10
+       </td>
+       <td>
+        20.000
+       </td>
+       <td>
+        +5
+       </td>
+       <td>
+        7
+       </td>
+      </tr>
+     </table>
+    </section>
+    <section id="criacao">
+     <h2>
+      <span>
+       07
+      </span>
+      Cria&ccedil;&atilde;o de personagem
+     </h2>
+     <ol>
+      <li>
+       Distribua os atributos.
+      </li>
+      <li>
+       Escolha uma Origem e receba sua per&iacute;cia.
+      </li>
+      <li>
+       Escolha 4 per&iacute;cias treinadas; Manha de Rua &eacute; autom&aacute;tica.
+      </li>
+      <li>
+       Escolha/crie um poder e, opcionalmente, uma Especializa&ccedil;&atilde;o de Combate.
+      </li>
+      <li>
+       Calcule HP e Defesa; anote 4 usos de poder.
+      </li>
+     </ol>
+     <h3>
+      Origens
+     </h3>
+     <table>
+      <tr>
+       <th>
+        Origem
+       </th>
+       <th>
+        Per&iacute;cia
+       </th>
+       <th>
+        Benef&iacute;cio
+       </th>
+      </tr>
+      <tr>
+       <td>
+        Ex-detento
+       </td>
+       <td>
+        Amea&ccedil;a
+       </td>
+       <td>
+        Reputa&ccedil;&atilde;o temida
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Filho de comerciante
+       </td>
+       <td>
+        L&aacute;bia
+       </td>
+       <td>
+        Mais dinheiro/contatos
+       </td>
+      </tr>
+      <tr>
+       <td>
+        &Oacute;rf&atilde;o de rua
+       </td>
+       <td>
+        Furtividade
+       </td>
+       <td>
+        Vantagem em persegui&ccedil;&otilde;es urbanas
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Ex-policial/informante
+       </td>
+       <td>
+        Faro
+       </td>
+       <td>
+        1 contato na pol&iacute;cia
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Nascido na gangue
+       </td>
+       <td>
+        Manha de Rua
+       </td>
+       <td>
+        Reputa&ccedil;&atilde;o inicial maior
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Autodidata
+       </td>
+       <td>
+        Mec&acirc;nica
+       </td>
+       <td>
+        L&ecirc; documentos complexos
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Trabalhador bra&ccedil;al
+       </td>
+       <td>
+        Vigor
+       </td>
+       <td>
+        Suporta trabalho f&iacute;sico extremo
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Trapaceiro de rua
+       </td>
+       <td>
+        Disfarce
+       </td>
+       <td>
+        Finge ser outra pessoa com facilidade
+       </td>
+      </tr>
+     </table>
+     <h3>
+      Especializa&ccedil;&otilde;es (opcionais)
+     </h3>
+     <table>
+      <tr>
+       <th>
+        Especializa&ccedil;&atilde;o
+       </th>
+       <th>
+        B&ocirc;nus
+       </th>
+      </tr>
+      <tr>
+       <td>
+        Combatente
+       </td>
+       <td>
+        +1 dano com armas brancas/de impacto; vantagem em Vigor desarmado.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Pistoleiro
+       </td>
+       <td>
+        Recarga n&atilde;o gasta A&ccedil;&atilde;o; vantagem no primeiro ataque do combate.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Atirador
+       </td>
+       <td>
+        Ignora penalidade contra alvo em movimento/coberto; vantagem a 15 m ou mais.
+       </td>
+      </tr>
+     </table>
+    </section>
+    <section id="equipamento">
+     <h2>
+      <span>
+       08
+      </span>
+      Equipamento
+     </h2>
+     <table>
+      <tr>
+       <th>
+        Categoria
+       </th>
+       <th>
+        Dano
+       </th>
+      </tr>
+      <tr>
+       <td>
+        Improvisadas
+       </td>
+       <td>
+        1d4
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Armas brancas
+       </td>
+       <td>
+        1d6
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Impacto
+       </td>
+       <td>
+        1d8
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Fogo leves (pistolas, espingardas, rifles autom&aacute;ticos)
+       </td>
+       <td>
+        1d10
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Fogo pesadas (precis&atilde;o/sniper)
+       </td>
+       <td>
+        1d12
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Explosivos
+       </td>
+       <td>
+        1d12 em &aacute;rea
+       </td>
+      </tr>
+     </table>
+     <h3>
+      Metanfetamina
+     </h3>
+     <p>
+      A&ccedil;&atilde;o b&ocirc;nus: por 3 rodadas, movimento dobrado, +2 Defesa, vantagem em testes/resist&ecirc;ncias de Destreza e 1 A&ccedil;&atilde;o extra por rodada (Atacar, Correr, Desengajar, Esconder-se ou Usar Item). Depois, n&atilde;o pode agir nem se mover at&eacute; ap&oacute;s seu pr&oacute;ximo turno. Segundo uso na cena: Resist&ecirc;ncia CD 15 ou Ferida Grave por overdose.
+     </p>
+     <h3>
+      Med-kits
+     </h3>
+     <table>
+      <tr>
+       <th>
+        Tipo / custo
+       </th>
+       <th>
+        Uso e efeito
+       </th>
+      </tr>
+      <tr>
+       <td>
+        Pequeno &middot; $30&ndash;50
+       </td>
+       <td>
+        A&ccedil;&atilde;o b&ocirc;nus, dentro/fora de combate: recupera 1d6+2 HP; n&atilde;o cura Ferida.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        M&eacute;dio &middot; $80&ndash;120
+       </td>
+       <td>
+        A&ccedil;&atilde;o completa: 2d6+4 HP ou estabiliza Ferida Grave (penalidade continua at&eacute; tratamento completo). Em combate, Mec&acirc;nica/Resist&ecirc;ncia CD 12; fora, autom&aacute;tico.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Grande &middot; $200&ndash;300 (raro)
+       </td>
+       <td>
+        10 min, fora de combate: cura todo HP, remove Ferida Leve ou reduz Grave para Leve. Mec&acirc;nica CD 15; erro cr&iacute;tico piora a Ferida.
+       </td>
+      </tr>
+     </table>
+    </section>
+    <section id="gangues">
+     <h2>
+      <span>
+       09
+      </span>
+      Gangues de Ashgate
+     </h2>
+     <table>
+      <tr>
+       <th>
+        Gangue
+       </th>
+       <th>
+        Ideologia
+       </th>
+       <th>
+        Nome / regi&atilde;o
+       </th>
+      </tr>
+      <tr>
+       <td>
+        Il Piacere (eel pya-TCH&Eacute;-re)
+       </td>
+       <td>
+        S&oacute; a Vontade &eacute; Real
+       </td>
+       <td>
+        Italiano, &ldquo;O Prazer&rdquo; (D&rsquo;Annunzio) &middot; Norte
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Besy (BI&Eacute;-si)
+       </td>
+       <td>
+        A Dor Redime
+       </td>
+       <td>
+        Russo, &ldquo;Os Possu&iacute;dos&rdquo; (Dostoi&eacute;vski) &middot; Leste
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Der Prozess (d&eacute;r PR&Oacute;-tsess)
+       </td>
+       <td>
+        A Palavra &eacute; Lei
+       </td>
+       <td>
+        Alem&atilde;o, &ldquo;O Processo&rdquo; (Kafka) &middot; Oeste
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Le Voleur (l&ecirc; vo-L&Ouml;R)
+       </td>
+       <td>
+        O Lixo Tamb&eacute;m Brilha
+       </td>
+       <td>
+        Franc&ecirc;s, &ldquo;O Ladr&atilde;o&rdquo; (Genet) &middot; Sul
+       </td>
+      </tr>
+     </table>
+     <p>
+      Il Piacere &eacute; a mais forte; Le Voleur, a menor e mais perseguida.
+     </p>
+    </section>
+    <section id="grupo">
+     <h2>
+      <span>
+       10
+      </span>
+      Mec&acirc;nica de gangue
+     </h2>
+     <ul>
+      <li>
+       <strong>
+        Reputa&ccedil;&atilde;o (0&ndash;5):
+       </strong>
+       compartilhada; muda com miss&otilde;es, vit&oacute;rias e exposi&ccedil;&atilde;o p&uacute;blica.
+      </li>
+      <li>
+       <strong>
+        Territ&oacute;rio:
+       </strong>
+       zonas compartilhadas, cada uma oferecendo esconderijo, renda, contatos ou arsenal.
+      </li>
+      <li>
+       <strong>
+        Respeito pessoal:
+       </strong>
+       individual; aumenta ao se arriscar pelo grupo e cai com trai&ccedil;&otilde;es. Define o posto: Recruta &rarr; Soldado &rarr; Bra&ccedil;o de Confian&ccedil;a &rarr; C&iacute;rculo Interno.
+      </li>
+     </ul>
+    </section>
+    <section id="social">
+     <h2>
+      <span>
+       11
+      </span>
+      Regras sociais
+     </h2>
+     <p>
+      Resolva com um teste de per&iacute;cia contra CD, sem rodadas. Contra NPC importante, teste oposto &agrave; Leitura do alvo. Falha piora a situa&ccedil;&atilde;o (desconfian&ccedil;a, hostilidade ou informa&ccedil;&atilde;o errada).
+     </p>
+     <table>
+      <tr>
+       <th>
+        Dificuldade
+       </th>
+       <th>
+        CD
+       </th>
+      </tr>
+      <tr>
+       <td>
+        F&aacute;cil
+       </td>
+       <td>
+        10
+       </td>
+      </tr>
+      <tr>
+       <td>
+        M&eacute;dio
+       </td>
+       <td>
+        15
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Dif&iacute;cil
+       </td>
+       <td>
+        20
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Muito dif&iacute;cil
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+     </table>
+    </section>
+    <section id="policia">
+     <h2>
+      <span>
+       12
+      </span>
+      Pol&iacute;cia e investiga&ccedil;&atilde;o
+     </h2>
+     <p>
+      A pol&iacute;cia voltou a patrulhar as ruas e investigar as gangues. Ela pode atrapalhar os planos dos personagens, mas n&atilde;o aparece em toda miss&atilde;o nem sabe de tudo. Sua rea&ccedil;&atilde;o depende do que viu e do que consegue provar.
+     </p>
+     <h3>
+      Aten&ccedil;&atilde;o policial do grupo (0&ndash;5)
+     </h3>
+     <p>
+      Mostra o quanto a pol&iacute;cia est&aacute; de olho na gangue ou no grupo. Isso n&atilde;o quer dizer que todos os integrantes j&aacute; foram identificados.
+     </p>
+     <table>
+      <tr>
+       <th>
+        N&iacute;vel
+       </th>
+       <th>
+        Estado / efeito
+       </th>
+      </tr>
+      <tr>
+       <td>
+        0
+       </td>
+       <td>
+        Sem investiga&ccedil;&atilde;o direcionada.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        1
+       </td>
+       <td>
+        Observado: ocorr&ecirc;ncias chamam aten&ccedil;&atilde;o; podem fazer perguntas.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        2
+       </td>
+       <td>
+        Associado: suspeita de liga&ccedil;&atilde;o entre ocorr&ecirc;ncias e gangue.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        3
+       </td>
+       <td>
+        Investigado: depoimentos e evid&ecirc;ncias s&atilde;o reunidos.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        4
+       </td>
+       <td>
+        Alvo de opera&ccedil;&atilde;o: vigil&acirc;ncia, buscas ou mandados contra locais/integrantes conhecidos.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        5
+       </td>
+       <td>
+        Prioridade: opera&ccedil;&otilde;es e recursos maiores.
+       </td>
+      </tr>
+     </table>
+     <p>
+      <strong>
+       Aumenta
+      </strong>
+      quando ficam provas, surgem testemunhas confi&aacute;veis, h&aacute; viol&ecirc;ncia em p&uacute;blico ou v&aacute;rios crimes apontam para o grupo. Uma a&ccedil;&atilde;o discreta n&atilde;o aumenta o n&iacute;vel por si s&oacute;.
+      <strong>
+       Diminui
+      </strong>
+      quando a pol&iacute;cia perde pistas, se ocupa com outros casos ou passa um tempo sem novas ocorr&ecirc;ncias. Provas, mandados e registros individuais continuam existindo.
+     </p>
+     <h3>
+      Calor local
+     </h3>
+     <p>
+      O Calor Local mostra a situa&ccedil;&atilde;o de um bairro e pode mudar com o tempo:
+      <strong>
+       Calma
+      </strong>
+      (patrulhamento normal),
+      <strong>
+       Vigiada
+      </strong>
+      (mais viaturas e abordagens) ou
+      <strong>
+       Sob opera&ccedil;&atilde;o
+      </strong>
+      (bloqueios, buscas ou refor&ccedil;o policial). Isso n&atilde;o muda automaticamente a Aten&ccedil;&atilde;o do Grupo. Quando houver risco, d&ecirc; aos jogadores algum sinal, como viaturas ou bloqueios.
+     </p>
+     <h3>
+      Pistas e identifica&ccedil;&atilde;o
+     </h3>
+     <p>
+      Diferencie tr&ecirc;s coisas:
+      <strong>
+       ocorr&ecirc;ncia
+      </strong>
+      (o que aconteceu),
+      <strong>
+       evid&ecirc;ncia
+      </strong>
+      (o que foi encontrado) e
+      <strong>
+       liga&ccedil;&atilde;o
+      </strong>
+      (o que aponta para algu&eacute;m). Se n&atilde;o estiver claro o que a pol&iacute;cia descobre, use Faro para cruzar pistas ou Alerta para notar algo durante uma vigil&acirc;ncia. CDs: 10, 15, 20 ou 25. N&atilde;o precisa rolar para descobrir algo que as pistas j&aacute; deixam claro. Os personagens podem investigar ou despistar usando Faro, Alerta, Manha de Rua e Disfarce.
+     </p>
+     <p>
+      Uma pessoa pode ter visto um personagem sem reconhecer quem era. E reconhecer algu&eacute;m n&atilde;o significa que a pol&iacute;cia tenha confirmado sua identidade. Leve em conta dist&acirc;ncia, ilumina&ccedil;&atilde;o, tempo de contato, familiaridade, disfarce e qualidade da descri&ccedil;&atilde;o. Na ficha, anote apenas o que a pol&iacute;cia de fato sabe &mdash; e marque quando houver d&uacute;vida.
+     </p>
+     <h3>
+      Abordagem, deten&ccedil;&atilde;o e pris&atilde;o
+     </h3>
+     <ul>
+      <li>
+       <strong>
+        Abordagem:
+       </strong>
+       perguntas/verifica&ccedil;&atilde;o; pode terminar sem consequ&ecirc;ncia.
+      </li>
+      <li>
+       <strong>
+        Deten&ccedil;&atilde;o:
+       </strong>
+       cust&oacute;dia enquanto a ocorr&ecirc;ncia &eacute; apurada.
+      </li>
+      <li>
+       <strong>
+        Pris&atilde;o:
+       </strong>
+       acusa&ccedil;&atilde;o ou mandado; o mestre define efeitos e tempo fora de a&ccedil;&atilde;o.
+      </li>
+     </ul>
+     <p>
+      Resist&ecirc;ncia serve para suportar press&atilde;o; L&aacute;bia/Disfarce para conversa ou blefe. N&atilde;o apagam provas nem garantem evitar consequ&ecirc;ncias. Amea&ccedil;ar ou resistir fisicamente pode agravar a situa&ccedil;&atilde;o.
+     </p>
+     <h3>
+      Registro individual e 1990
+     </h3>
+     <p>
+      Na ficha, anote identifica&ccedil;&atilde;o, antecedentes, acusa&ccedil;&otilde;es, pris&otilde;es, condena&ccedil;&otilde;es e mandados em campos separados. Suspeita n&atilde;o &eacute; prova, e acusa&ccedil;&atilde;o n&atilde;o &eacute; condena&ccedil;&atilde;o. Os registros tamb&eacute;m podem estar incompletos ou errados. O mestre controla a Aten&ccedil;&atilde;o do Grupo e o Calor Local.
+     </p>
+     <p>
+      Lembre que a hist&oacute;ria se passa em 1990. A pol&iacute;cia trabalha com telefonemas, r&aacute;dio, arquivos em papel, fotografias, informantes, vigil&acirc;ncia presencial, interrogat&oacute;rios e testemunhas. N&atilde;o existe reconhecimento facial automatizado, rastreamento de celular ou GPS em tempo real. A pol&iacute;cia est&aacute; presente e pode ser eficiente, mas tamb&eacute;m tem limites, prioridades e conflitos internos.
+     </p>
+    </section>
+    <footer class="foot">
+     SPINA DI ROSULA &middot; Refer&ecirc;ncia de regras
+    </footer>
+   </article>
+  </main>
+ </body>
+</html>
