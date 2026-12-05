@@ -79,6 +79,68 @@ table.equip input{border:none;background:transparent;font-family:'IBM Plex Mono'
 .doc-foot{padding:14px 34px 22px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.5px;color:var(--stamp-purple);text-transform:uppercase;font-weight:700}
 @media(max-width:860px){body{flex-direction:column}nav{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--rule)}.docwrap{padding:16px 10px 60px}.field{padding:12px 16px}.cover{padding:16px 16px 12px}.doc-title{font-size:20px}.attrs{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}.meta-row{grid-template-columns:1fr}.skill-row{grid-template-columns:20px 1fr 30px 38px;font-size:11.5px}.toolbar{flex-direction:column;align-items:stretch}.toolbar input,.toolbar select{min-width:0;width:100%}}
 @media print{nav,.toolbar{display:none}body{background:#fff}.doc{box-shadow:none;border:none}}
+
+/* Ajustes de leitura e toque para celulares */
+@media (max-width: 600px){
+  html{scroll-behavior:smooth;scroll-padding-top:118px}
+  body{display:block;min-width:0;font-size:14px}
+  nav{position:sticky;top:0;z-index:20;width:100%;height:auto;max-height:none;padding:8px 10px 10px;background:var(--paper-light);box-shadow:0 3px 12px rgba(0,0,0,.18)}
+  nav .navtitle{font-size:10px;margin:0 0 6px 2px}
+  nav a{display:inline-flex;align-items:center;white-space:nowrap;margin:0 4px 0 0;padding:8px 10px;border:1px solid var(--rule);border-left:2px solid var(--stamp-purple);background:var(--paper);font-size:11px;border-radius:2px}
+  nav a:hover{border-left-color:var(--stamp-red)}
+  main{width:100%;min-width:0}
+  .toolbar{position:relative;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+  .toolbar .tgroup{grid-column:1/-1;min-width:0}
+  .toolbar .tgroup label{font-size:10px}
+  .toolbar input,.toolbar select{width:100%;min-width:0;min-height:42px;font-size:16px;padding:9px 10px}
+  .toolbar button{min-height:42px;width:100%;padding:9px 6px;font-size:10px;letter-spacing:0;white-space:normal}
+  .toolbar #btnSave{grid-column:1/-1}
+  .toolbar .status{grid-column:1/-1;min-height:18px;font-size:11px}
+  .docwrap{padding:10px 0 36px;display:block}
+  .doc{width:100%;max-width:none;border-left:0;border-right:0;box-shadow:none}
+  .cover{padding:18px 16px 14px}
+  .org-line{font-size:9px;letter-spacing:1.8px}
+  .doc-title{font-size:clamp(19px,6vw,24px);line-height:1.15}
+  .doc-sub{font-size:11px;line-height:1.5}
+  .field{padding:14px 14px}
+  .field-title{font-size:12px;letter-spacing:1px;gap:0;line-height:1.35}
+  .field-num{flex:0 0 auto;margin-right:7px}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr);gap:12px}
+  .attrs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .attr-box{padding:9px 4px 10px;min-width:0}
+  .attr-box .lbl{font-size:9px}
+  .attr-box input{font-size:22px;min-height:38px}
+  .lline{min-width:0}
+  .lline label{font-size:10px;line-height:1.4}
+  .lline input,.lline textarea,.lline select,
+  input,select,textarea{font-size:16px;max-width:100%}
+  .lline input,.lline select{min-height:42px;padding:9px 8px}
+  .lline textarea{padding:9px;line-height:1.45}
+  .skill-row{grid-template-columns:26px minmax(0,1fr) 28px 42px;gap:5px;padding:9px 7px;min-height:46px}
+  .skill-row input[type=checkbox]{width:20px;height:20px}
+  .skill-row .sname{font-size:12px}
+  .skill-row .sdesc{font-size:10px;line-height:1.3}
+  .skill-row input[type=text]{font-size:16px;min-height:32px}
+  .meter{padding:10px}
+  .pip{width:22px;height:22px;flex:0 0 22px}
+  .pips{gap:7px}
+  .use-box{width:30px;height:30px}
+  .notes-area{font-size:16px;min-height:100px;line-height:1.45}
+  .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule)}
+  table.equip{min-width:470px}
+  table.equip input{font-size:16px;min-height:36px}
+  .doc-foot{padding:14px 16px 20px;gap:10px;flex-wrap:wrap;font-size:8px}
+  details.field>summary{position:relative;padding-right:42px}
+  details.field>summary::after{position:absolute;right:0;top:0}
+  button,select,a,.pip,.use-box,input[type=checkbox]{touch-action:manipulation}
+}
+@media (max-width:360px){
+  .attrs{gap:5px}
+  .attr-box .lbl{font-size:8px;letter-spacing:0}
+  .skill-row{grid-template-columns:24px minmax(0,1fr) 24px 36px;font-size:11px}
+  .toolbar button{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -143,7 +205,19 @@ table.equip input{border:none;background:transparent;font-family:'IBM Plex Mono'
 <div class="grid2" style="margin-bottom:12px"><div class="lline"><label>Kit de Especialização (linhas 1–2)</label><select id="kitSpec"><option value="">— nenhum —</option><option value="combatente">Combatente — cano de ferro + jaqueta</option><option value="pistoleiro">Pistoleiro — pistola + faca</option><option value="atirador">Atirador — rifle de caça + binóculos</option><option value="generalista">Sem especialização — faca + revólver velho</option></select></div>
 <div class="lline"><label>Kit de Origem (linhas 3–4)</label><select id="kitOrigin"><option value="">— nenhum —</option><option value="ex-detento">Ex-detento</option><option value="comerciante">Filho de Comerciante</option><option value="orfao">Órfão de Rua</option><option value="informante">Ex-policial/Informante</option><option value="nascido">Nascido na Gangue</option><option value="autodidata">Autodidata/Fugido da Escola</option><option value="bracal">Trabalhador Braçal</option><option value="trapaceiro">Trapaceiro de Rua</option></select><div class="attr-sum" id="kitOriginDesc" style="margin-top:4px"></div></div></div>
 <table class="equip"><thead><tr><th>Item</th><th>Categoria</th><th>Dano</th><th>Notas</th></tr></thead><tbody><tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr><tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr></tbody></table></details>
-<details class="field" id="c08" open><summary class="field-title"><span class="field-num">08</span> Vínculo com a Organização</summary><div class="grid2"><div><label style="font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--stamp-purple);font-weight:700">Reputação da Gangue (0–5)</label><div class="pips" style="margin-top:6px"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div></div><div class="lline"><label>Respeito Pessoal</label><input type="text" placeholder="0"></div></div><div class="lline" style="margin-top:14px"><label>Zonas Controladas</label><textarea class="notes-area" placeholder="Esconderijo, Fonte de Renda, Rede de Contatos, Arsenal..."></textarea></div></details>
+<details class="field" id="c08" open><summary class="field-title"><span class="field-num">08</span> Vínculo com a Organização</summary>
+<div class="lline" style="margin-bottom:12px"><label>Organização / Gangue</label>
+<select id="orgSelect">
+<option value="levoleur" selected>Le Voleur — Sul</option>
+<option value="ilpiacere">Il Piacere — Norte</option>
+<option value="besy">Besy — Leste</option>
+<option value="derprozess">Der Prozess — Oeste</option>
+</select>
+<div class="attr-sum" id="orgProfile" style="margin-top:6px">França · verde · estética boêmia e decadente, com ruas antigas, bairros populares, mercados e arte urbana. Ideologia: O Lixo Também Brilha.</div>
+</div>
+<div class="grid2"><div><label style="font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--stamp-purple);font-weight:700">Reputação da Gangue (0–5)</label><div class="pips" style="margin-top:6px"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div></div><div class="lline"><label>Respeito Pessoal</label><input type="text" placeholder="0"></div></div>
+<div class="lline" style="margin-top:14px"><label>Zonas Controladas / Recursos</label><textarea class="notes-area" placeholder="Esconderijo, fonte de renda, rede de contatos, arsenal..."></textarea></div>
+</details>
 <details class="field" id="c10"><summary class="field-title"><span class="field-num">10</span> Registro Policial</summary>
 <div class="grid3">
 <div class="lline"><label>Situação conhecida</label><select id="policeStatus"><option value="">— sem registro conhecido —</option><option>Sem registro conhecido</option><option>Identificado</option><option>Investigado</option><option>Procurado</option><option>Preso anteriormente</option></select></div>
@@ -158,6 +232,27 @@ table.equip input{border:none;background:transparent;font-family:'IBM Plex Mono'
 <details class="field" id="c09" style="border-bottom:none"><summary class="field-title"><span class="field-num">09</span> Observações Adicionais</summary><textarea class="notes-area" style="min-height:110px"></textarea></details>
 </div></div></main>
 <script>
+// Cria uma área de rolagem para tabelas largas em telas pequenas.
+document.querySelectorAll('table.equip').forEach(table=>{
+ if(!table.parentElement.classList.contains('table-scroll')){
+  const wrap=document.createElement('div');wrap.className='table-scroll';
+  table.parentNode.insertBefore(wrap,table);wrap.appendChild(table);
+ }
+});
+const ORG_PROFILES={
+ levoleur:'França · verde · estética boêmia e decadente, com ruas antigas, bairros populares, mercados e arte urbana. Ideologia: O Lixo Também Brilha. É a menor, mais pobre e mais perseguida das organizações.',
+ ilpiacere:'Itália · vermelho · luxo, aristocracia, influência política, riqueza industrial e arquitetura monumental. Ideologia: Só a Vontade é Real. É a organização mais rica e poderosa de Ashgate.',
+ besy:'Rússia · azul · indústria pesada, fábricas e arquitetura soviética monumental. Ideologia: A Dor Redime. Sua identidade está ligada ao setor industrial do Leste.',
+ derprozess:'Alemanha · roxo e cinza · brutalismo, concreto, geometria, planejamento urbano rígido e burocracia. Ideologia: A Palavra é Lei.'
+};
+function updateOrgProfile(){
+ const select=document.getElementById('orgSelect');
+ const profile=document.getElementById('orgProfile');
+ if(select&&profile)profile.textContent=ORG_PROFILES[select.value]||'';
+}
+document.getElementById('orgSelect').addEventListener('change',()=>{updateOrgProfile();autoSave()});
+updateOrgProfile();
+
 function attrMod(score){const n=parseInt(score,10);if(isNaN(n))return null;return Math.floor((n-10)/2)}
 function fmtMod(n){return n===null?'—':(n>=0?'+'+n:String(n))}
 
@@ -288,12 +383,12 @@ const PREFIX='levoleur-relatorio:';
 const FIELD_SEL='.doc input[type=text], .doc textarea';
 const TOGGLE_SEL='.doc .pip, .doc .use-box';
 const CHECK_SEL='.doc input[type=checkbox]';
-function getState(){return{text:[...document.querySelectorAll(FIELD_SEL)].map(el=>el.value),toggle:[...document.querySelectorAll(TOGGLE_SEL)].map(el=>el.classList.contains('on')),check:[...document.querySelectorAll(CHECK_SEL)].map(el=>el.checked),hpUsed:hpUsed,spec:document.getElementById('specSelect').value,origin:document.getElementById('originSelect').value,kitSpec:document.getElementById('kitSpec').value,kitOrigin:document.getElementById('kitOrigin').value,power:document.getElementById('powerSelect').value,policeStatus:document.getElementById('policeStatus').value,photo:photoDataUrl}}
+function getState(){return{text:[...document.querySelectorAll(FIELD_SEL)].map(el=>el.value),toggle:[...document.querySelectorAll(TOGGLE_SEL)].map(el=>el.classList.contains('on')),check:[...document.querySelectorAll(CHECK_SEL)].map(el=>el.checked),hpUsed:hpUsed,spec:document.getElementById('specSelect').value,origin:document.getElementById('originSelect').value,kitSpec:document.getElementById('kitSpec').value,kitOrigin:document.getElementById('kitOrigin').value,power:document.getElementById('powerSelect').value,policeStatus:document.getElementById('policeStatus').value,photo:photoDataUrl,org:document.getElementById('orgSelect').value}}
 function applyState(state){
  if(!state)return;
  document.querySelectorAll(FIELD_SEL).forEach((el,i)=>el.value=state.text?.[i]??'');
  document.querySelectorAll(CHECK_SEL).forEach((el,i)=>el.checked=!!state.check?.[i]);
- hpUsed=state.hpUsed||0;document.getElementById('specSelect').value=state.spec||'';document.getElementById('originSelect').value=state.origin||'';document.getElementById('kitSpec').value=state.kitSpec||'';document.getElementById('kitOrigin').value=state.kitOrigin||'';document.getElementById('powerSelect').value=state.power||'';document.getElementById('policeStatus').value=state.policeStatus||'';
+ hpUsed=state.hpUsed||0;document.getElementById('specSelect').value=state.spec||'';document.getElementById('originSelect').value=state.origin||'';document.getElementById('kitSpec').value=state.kitSpec||'';document.getElementById('kitOrigin').value=state.kitOrigin||'';document.getElementById('powerSelect').value=state.power||'';document.getElementById('policeStatus').value=state.policeStatus||'';document.getElementById('orgSelect').value=state.org||'levoleur';updateOrgProfile();
  document.getElementById('powerMetaLabel').textContent=POWER_DATA[state.power]?.meta||'';kitArmor=KIT_SPEC[state.kitSpec]?.armor||0;document.getElementById('kitOriginDesc').textContent=ORIGIN_DESC[state.kitOrigin]||'';
  applyOriginSkill(state.origin||'');photoDataUrl=state.photo||'';
  if(photoDataUrl){photoBox.style.backgroundImage='url('+photoDataUrl+')';photoBox.style.backgroundSize='cover';photoBox.style.backgroundPosition='center';photoBox.textContent=''}else{photoBox.style.backgroundImage='';photoBox.textContent='Clique p/ adicionar foto'}
@@ -311,7 +406,7 @@ document.getElementById('btnSave').addEventListener('click',()=>saveTo(currentSl
 document.getElementById('btnLoad').addEventListener('click',()=>loadFrom(document.getElementById('slotList').value||currentSlotName()));
 document.getElementById('btnNew').addEventListener('click',()=>{if(!confirm('Limpar todos os campos desta ficha em tela? (o que já foi salvo continua salvo)'))return;applyState({text:[],toggle:[],check:[],hpUsed:0});document.getElementById('slotName').value='';document.getElementById('slotList').value='';setStatus('Ficha em branco.')});
 document.getElementById('slotList').addEventListener('change',e=>{if(e.target.value)loadFrom(e.target.value)});
-document.querySelectorAll(FIELD_SEL+', '+CHECK_SEL+', #policeStatus').forEach(el=>{el.addEventListener('input',autoSave);el.addEventListener('change',autoSave)});
+document.querySelectorAll(FIELD_SEL+', '+CHECK_SEL+', #policeStatus, #orgSelect').forEach(el=>{el.addEventListener('input',autoSave);el.addEventListener('change',autoSave)});
 document.getElementById('btnExportJson').addEventListener('click',()=>{const name=currentSlotName()||'personagem';const blob=new Blob([JSON.stringify(getState(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='relatorio-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
 document.getElementById('btnImportJson').addEventListener('click',()=>document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{applyState(JSON.parse(reader.result));setStatus('Importado: '+file.name)}catch(err){setStatus('Arquivo inválido.')}};reader.readAsText(file);e.target.value=''});
